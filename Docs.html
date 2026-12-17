@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"Spheres protocol documentation","version":"0.9.2","datePublished":"2026-10-02","dateModified":"2026-11-08","publisher":{"@type":"Organization","name":"Spheres Labs Ltd."},"author":{"@type":"Organization","name":"Spheres Labs Ltd."}}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Spheres protocol documentation","version":"0.9.2","datePublished":"2026-10-02","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Spheres Labs Ltd."},"author":{"@type":"Organization","name":"Spheres Labs Ltd."}}
 </script>
 <style>
 :root{--bg:#08090A;--surf:#0E0F11;--surf2:#131417;--line:#1E2023;--ink:#EDEAE4;--dim:#8A8D93;--dim2:#5E6166;--acc:#FF5A1F;--ok:#3DD68C;--warn:#E8B44D;--mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,monospace;--sans:"Inter","Inter Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--r:3px}
@@ -201,7 +201,7 @@ nav.open a{padding:11px}
 
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="bar"><div class="wrap"><span><b>Epoch 07 opens 12 Nov · 14:00 UTC</b></span><span>Snapshot in</span><span class="cd" id="cd">--d --h --m --s</span></div></div>
+<div class="bar"><div class="wrap"><span><b>Epoch 07 Active · closes 15 Jan · 14:00 UTC</b></span><span>Closes in</span><span class="cd" id="cd">--d --h --m --s</span></div></div>
 
 <header><div class="wrap hd">
 <a class="logo" href="index.html" aria-label="Spheres home"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" aria-hidden="true"><circle cx="11" cy="5.4" r="3.4" stroke="#EDEAE4" stroke-width="1.2"/><circle cx="5.6" cy="14" r="3.4" stroke="#EDEAE4" stroke-width="1.2"/><circle cx="16.4" cy="14" r="3.4" fill="#FF5A1F"/></svg>spheres</a>
@@ -302,7 +302,7 @@ nav.open a{padding:11px}
 <div class="tr"><div><span class="k">No inflation to stakers</span><span class="v">SPHERE.totalSupply() at two heights</span></div><div>Compare epoch 05 and 06 closes; 2M/yr is the only delta and none routes to Rewards</div><div class="ok">delta ≈ 2M/epoch·yr</div></div>
 <div class="tr"><div><span class="k">Permit2 is canonical</span><span class="v">bytecode hash vs Uniswap deployment</span></div><div><b>0x0000…22D47</b>; compare against docs.uniswap.org, not against us</div><div class="ok">identical</div></div>
 <div class="tr"><div><span class="k">Two audits, no open criticals</span><span class="v">report hashes on IPFS</span></div><div><a href="https://skynet.certik.com/projects/sphere-finance" target="_blank" rel="noopener">CertiK Skynet</a> and <a href="https://sourcehat.com/audits/SphereFinance/" target="_blank" rel="noopener">SourceHat</a>, pin the CID, diff against the repo tag it names</div><div class="ok">2 reports · 0 critical</div></div>
-<div class="tr"><div><span class="k">600 seats, merkle-verified</span><span class="v">root published 12 Nov 13:00 UTC</span></div><div>Root at the claim contract; recount leaves yourself before claiming</div><div class="ok">600 leaves</div></div>
+<div class="tr"><div><span class="k">600 seats, merkle-verified</span><span class="v">root published 16 Dec 06:00 UTC</span></div><div>Root at the claim contract; recount leaves yourself before claiming</div><div class="ok">600 leaves</div></div>
 <div class="tr"><div><span class="k">Score reproduces</span><span class="v">epoch07/score.rs at commit 4b1c9ae</span></div><div>Archive node, run the binary, diff against <a href="rules.html#s4">§4</a> output for your address</div><div class="ok">identical bytes</div></div>
 </div>
 
@@ -686,8 +686,8 @@ sph reserve</div>
 
 <script>
 (function(){
-var t=new Date("2026-12-11T23:59:00Z").getTime(),el=document.getElementById("cd"),p=function(n){return String(n).padStart(2,"0")};
-function tick(){var d=t-Date.now();if(d<0){el.textContent="FROZEN";return}var s=Math.floor(d/1000);
+var t=new Date("2027-01-15T14:00:00Z").getTime(),el=document.getElementById("cd"),p=function(n){return String(n).padStart(2,"0")};
+function tick(){var d=t-Date.now();if(d<0){el.textContent="CLOSED";return}var s=Math.floor(d/1000);
 el.textContent=p(Math.floor(s/86400))+"d "+p(Math.floor(s%86400/3600))+"h "+p(Math.floor(s%3600/60))+"m "+p(s%60)+"s";}
 tick();setInterval(tick,1000);
 var dd=document.getElementById("dd"),db=document.getElementById("ddbtn");
