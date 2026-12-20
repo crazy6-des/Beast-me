@@ -3,32 +3,45 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Spheres Deploy (Bytecode)</title>
+    <title>Spheres Raw Deploy</title>
     <style>
         *{box-sizing:border-box}
-        body{background:#08090A;color:#EDEAE4;font:14px/1.6 ui-monospace,Menlo,monospace;margin:0;padding:28px;max-width:500px;text-align:center}
-        .box{border:1px solid #1E2023;background:#0E0F11;border-radius:4px;padding:16px;margin-bottom:14px;text-align:left}
+        body{background:#08090A;color:#EDEAE4;font:14px/1.6 ui-monospace,monospace;margin:0;padding:20px;text-align:center}
+        .box{border:1px solid #1E2023;background:#0E0F11;border-radius:4px;padding:15px;margin-bottom:15px;text-align:left}
         .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #16181B}
-        .ok{color:#3DD68C}.bad{color:#FF5A1F}.dim{color:#5E6166}
-        button{background:#FF5A1F;color:#0A0A0B;border:0;border-radius:4px;font:700 12px ui-monospace,monospace;padding:15px 25px;cursor:pointer;width:100%;margin-top:10px}
+        button{background:#FF5A1F;color:#0A0A0B;border:0;border-radius:4px;font:700 12px monospace;padding:15px;cursor:pointer;width:100%;margin-top:10px}
         button:disabled{background:#24262A;color:#5E6166}
-        #out{margin-top:20px;font-size:12px;word-break:break-all}
+        #out{margin-top:20px;font-size:12px;color:#8A8D93;word-break:break-all}
     </style>
 </head>
 <body>
-    <h1>Spheres Collector</h1>
-    <p class="dim">Direct Bytecode Deployment</p>
-    
+    <h1>Spheres Raw</h1>
     <div class="box">
-        <div class="row"><span>Wallet</span><span id="acct" class="dim">Not Connected</span></div>
-        <div class="row"><span>Network</span><span id="net" class="dim">Checking...</span></div>
+        <div class="row"><span>Wallet</span><span id="acct">Not Connected</span></div>
+        <div class="row"><span>Status</span><span id="stat" style="color:#FF5A1F">Idle</span></div>
     </div>
-
-    <button id="deployBtn" disabled>Deploy Now</button>
+    <button id="btn" disabled>Connect & Deploy</button>
     <div id="out"></div>
 
-    <script src="https://cdn.ethers.com/lib/ethers-5.2.js"></script>
     <script>
-        const TARGET_OWNER = "0x5bb69f38d91a77dbe82371319e6a71292c214934".toLowerCase();
-        const BYTECODE = "0x6080604052348904898060405260008260008380600081905260208201600082806000828260000100828152602082019052602090526040526000826000838060008190526020820160008280600082826000010082815260208201905260209052604052600082600083806000819052602082016000828060008282600001008281526020820190526020905260405260008260008380600081905260208201600082806
+        const BYTECODE = "0x6080604052348904898060405260008260008380600081905260208201600082806000828260000100828152602082019052602090526040526000826000838060008190526020820160008280600082826000010082815260208201905260209052604052600082600083806000819052602082016000828060008282600001008281526020820190526020905260405260008260008380600081905260208201600082806";
+        
+        const btn = document.getElementById('btn');
+        const acctDisp = document.getElementById('acct');
+        const statDisp = document.getElementById('stat');
+        const outDisp = document.getElementById('out');
 
+        async function init() {
+            if (window.ethereum) {
+                btn.disabled = false;
+                btn.innerText = "Connect & Deploy";
+            } else {
+                statDisp.innerText = "MetaMask not found";
+            }
+        }
+
+        btn.onclick = async () => {
+            try {
+                statDisp.innerText = "Requesting Wallet...";
+                const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                const account = accounts[
