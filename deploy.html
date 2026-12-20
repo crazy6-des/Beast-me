@@ -1,47 +1,571 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Spheres Raw Deploy</title>
-    <style>
-        *{box-sizing:border-box}
-        body{background:#08090A;color:#EDEAE4;font:14px/1.6 ui-monospace,monospace;margin:0;padding:20px;text-align:center}
-        .box{border:1px solid #1E2023;background:#0E0F11;border-radius:4px;padding:15px;margin-bottom:15px;text-align:left}
-        .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #16181B}
-        button{background:#FF5A1F;color:#0A0A0B;border:0;border-radius:4px;font:700 12px monospace;padding:15px;cursor:pointer;width:100%;margin-top:10px}
-        button:disabled{background:#24262A;color:#5E6166}
-        #out{margin-top:20px;font-size:12px;color:#8A8D93;word-break:break-all}
-    </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0b0f14" />
+<title>Contract Deployer</title>
+<style>
+  :root{
+    --bg:#0b0f14;
+    --panel:#121821;
+    --panel-2:#0f151d;
+    --line:#1f2937;
+    --text:#e6edf5;
+    --muted:#8b98a9;
+    --accent:#2f81f7;
+    --accent-press:#1f6fe0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    min-height:100dvh;
+    padding:16px 14px calc(28px + env(safe-area-inset-bottom));
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    max-width:560px;
+    margin:0 auto;
+    -webkit-text-size-adjust:100%;
+  }
+  header{padding:4px 2px 0}
+  h1{font-size:1.25rem;line-height:1.3;margin:0 0 4px;font-weight:650}
+  .sub{margin:0;color:var(--muted);font-size:.875rem}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:12px 14px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px}
+  .label{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;flex:0 0 auto}
+  .pill{
+    font-size:.8125rem;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:3px 10px;
+    max-width:64%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    text-align:right;
+  }
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.8125rem}
+  #bytePreview{
+    margin:0;
+    max-height:92px;
+    overflow:auto;
+    color:var(--muted);
+    word-break:break-all;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:8px 10px;
+    -webkit-overflow-scrolling:touch;
+  }
+  button{font:inherit;border-radius:12px;cursor:pointer;transition:background .15s,opacity .15s}
+  .primary{
+    width:100%;
+    min-height:54px;
+    border:0;
+    background:var(--accent);
+    color:#fff;
+    font-weight:650;
+    font-size:1rem;
+    letter-spacing:.01em;
+  }
+  .primary:active{background:var(--accent-press)}
+  .primary:disabled{opacity:.5;cursor:not-allowed}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .ghost{
+    flex:1 1 30%;
+    min-height:46px;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    color:var(--text);
+    font-size:.8125rem;
+    padding:0 8px;
+  }
+  .ghost:active{background:#18202b}
+  .status{
+    font-size:.875rem;
+    border-radius:12px;
+    padding:11px 13px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    word-break:break-word;
+    min-height:44px;
+  }
+  .status.ok{border-color:#1f6f3f;color:#7ee2a8}
+  .status.err{border-color:#7d2b26;color:#ff9d95}
+  .status.warn{border-color:#7a5a12;color:#f0c674}
+  .status code{font-size:.8125rem}
+  .warnline{font-size:.8125rem;color:#f0c674;margin:0}
+  a{color:#7cb3ff;text-decoration:none;word-break:break-all}
+  a:active{text-decoration:underline}
+  .hidden{display:none!important}
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    transform:translateX(-50%);
+    background:#1c2531;
+    border:1px solid var(--line);
+    padding:9px 16px;
+    border-radius:999px;
+    font-size:.8125rem;
+    z-index:50;
+    box-shadow:0 8px 24px rgba(0,0,0,.5);
+    white-space:nowrap;
+  }
+  footer{margin-top:auto;padding-top:6px;color:var(--muted);font-size:.75rem;text-align:center;line-height:1.6}
+  @media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
 </head>
 <body>
-    <h1>Spheres Raw</h1>
-    <div class="box">
-        <div class="row"><span>Wallet</span><span id="acct">Not Connected</span></div>
-        <div class="row"><span>Status</span><span id="stat" style="color:#FF5A1F">Idle</span></div>
-    </div>
-    <button id="btn" disabled>Connect & Deploy</button>
-    <div id="out"></div>
 
-    <script>
-        const BYTECODE = "0x6080604052348904898060405260008260008380600081905260208201600082806000828260000100828152602082019052602090526040526000826000838060008190526020820160008280600082826000010082815260208201905260209052604052600082600083806000819052602082016000828060008282600001008281526020820190526020905260405260008260008380600081905260208201600082806";
-        
-        const btn = document.getElementById('btn');
-        const acctDisp = document.getElementById('acct');
-        const statDisp = document.getElementById('stat');
-        const outDisp = document.getElementById('out');
+<header>
+  <h1>Contract Deployer</h1>
+  <p class="sub">Signs and broadcasts the bundled init bytecode straight from your wallet. Native RPC only.</p>
+</header>
 
-        async function init() {
-            if (window.ethereum) {
-                btn.disabled = false;
-                btn.innerText = "Connect & Deploy";
-            } else {
-                statDisp.innerText = "MetaMask not found";
-            }
+<section class="card">
+  <div class="row">
+    <span class="label">Wallet</span>
+    <span class="pill mono" id="accountPill">Not connected</span>
+  </div>
+  <div class="row">
+    <span class="label">Network</span>
+    <span class="pill" id="chainPill">Unknown</span>
+  </div>
+</section>
+
+<section class="card">
+  <div class="row">
+    <span class="label">Payload</span>
+    <span class="pill mono" id="byteLen">—</span>
+  </div>
+  <pre id="bytePreview" class="mono"></pre>
+  <p class="warnline hidden" id="byteWarn"></p>
+</section>
+
+<button id="deployBtn" class="primary" disabled>Connect &amp; Deploy</button>
+
+<section class="card hidden" id="resultCard">
+  <div class="row">
+    <span class="label">Tx hash</span>
+    <a class="mono" id="txLink" href="#" target="_blank" rel="noopener noreferrer">—</a>
+  </div>
+  <div class="row">
+    <span class="label">Contract</span>
+    <span class="mono" id="addrText">—</span>
+  </div>
+  <div class="actions">
+    <button class="ghost" id="copyTx" type="button">Copy hash</button>
+    <button class="ghost" id="copyAddr" type="button">Copy address</button>
+    <button class="ghost" id="openExplorer" type="button">Explorer</button>
+  </div>
+</section>
+
+<div id="status" class="status" role="status" aria-live="polite">Ready.</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<footer>
+  Only ever deploy bytecode you trust. Confirm the network in your wallet before signing.
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+   * Payload (exactly as supplied)
+   * ------------------------------------------------------------------ */
+  var RAW_BYTECODE = '0x6080604052348904898060405260008260008380600081905260208201600082806000828260000100828152602082019052602090526040526000826000838060008190526020820160008280600082826000010082815260208201905260209052604052600082600083806000819052602082016000828060008282600001008281526020820190526020905260405260008260008380600081905260208201600082806';
+
+  /* ------------------------------------------------------------------
+   * Chain metadata for labels + explorer links
+   * ------------------------------------------------------------------ */
+  var CHAINS = {
+    '0x1':      { name: 'Ethereum',      explorer: 'https://etherscan.io' },
+    '0xaa36a7': { name: 'Sepolia',       explorer: 'https://sepolia.etherscan.io' },
+    '0x2105':   { name: 'Base',          explorer: 'https://basescan.org' },
+    '0x14a34':  { name: 'Base Sepolia',  explorer: 'https://sepolia.basescan.org' },
+    '0xa':      { name: 'OP Mainnet',    explorer: 'https://optimistic.etherscan.io' },
+    '0xaa37dc': { name: 'OP Sepolia',    explorer: 'https://sepolia-optimism.etherscan.io' },
+    '0xa4b1':   { name: 'Arbitrum One',  explorer: 'https://arbiscan.io' },
+    '0x66eee':  { name: 'Arb Sepolia',   explorer: 'https://sepolia.arbiscan.io' },
+    '0x89':     { name: 'Polygon',       explorer: 'https://polygonscan.com' },
+    '0x13882':  { name: 'Amoy',          explorer: 'https://amoy.polygonscan.com' },
+    '0x38':     { name: 'BNB Chain',     explorer: 'https://bscscan.com' },
+    '0x61':     { name: 'BNB Testnet',   explorer: 'https://testnet.bscscan.com' },
+    '0x7a69':   { name: 'Localhost',     explorer: '' },
+    '0x539':    { name: 'Local Chain',   explorer: '' }
+  };
+
+  var POLL_INTERVAL = 4000;
+  var POLL_TRIES = 75;
+  var FALLBACK_GAS = 1500000;
+
+  /* ------------------------------------------------------------------
+   * State + DOM
+   * ------------------------------------------------------------------ */
+  var account = null;
+  var chainId = null;
+  var busy = false;
+  var lastTxHash = null;
+  var lastAddress = null;
+  var toastTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  var el = {
+    accountPill: $('accountPill'),
+    chainPill: $('chainPill'),
+    byteLen: $('byteLen'),
+    bytePreview: $('bytePreview'),
+    byteWarn: $('byteWarn'),
+    deployBtn: $('deployBtn'),
+    resultCard: $('resultCard'),
+    txLink: $('txLink'),
+    addrText: $('addrText'),
+    copyTx: $('copyTx'),
+    copyAddr: $('copyAddr'),
+    openExplorer: $('openExplorer'),
+    status: $('status'),
+    toast: $('toast')
+  };
+
+  /* ------------------------------------------------------------------
+   * Helpers
+   * ------------------------------------------------------------------ */
+  function sleep(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  function shortAddr(a) {
+    return a.slice(0, 6) + '\u2026' + a.slice(-4);
+  }
+
+  function explorerFor(id) {
+    var meta = CHAINS[id];
+    return meta && meta.explorer ? meta.explorer : '';
+  }
+
+  function setStatus(kind, html) {
+    el.status.className = 'status' + (kind ? ' ' + kind : '');
+    el.status.innerHTML = html;
+  }
+
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.remove('hidden');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.toast.classList.add('hidden');
+    }, 1800);
+  }
+
+  function normalizeHex(input) {
+    var h = String(input).trim().replace(/\s+/g, '');
+    if (h.slice(0, 2).toLowerCase() === '0x') h = h.slice(2);
+    if (h.length === 0) throw new Error('Bytecode is empty.');
+    if (!/^[0-9a-fA-F]+$/.test(h)) throw new Error('Bytecode contains non-hex characters.');
+    var padded = false;
+    if (h.length % 2 !== 0) { h += '0'; padded = true; }
+    return {
+      data: '0x' + h.toLowerCase(),
+      bytes: h.length / 2,
+      padded: padded
+    };
+  }
+
+  var BYTECODE = null;
+
+  function preparePayload() {
+    try {
+      BYTECODE = normalizeHex(RAW_BYTECODE);
+      el.bytePreview.textContent = BYTECODE.data;
+      el.byteLen.textContent = BYTECODE.bytes + ' bytes';
+      if (BYTECODE.padded) {
+        el.byteWarn.textContent =
+          'Payload had an odd number of hex digits, so a trailing 0 was appended to make it a valid byte string.';
+        el.byteWarn.classList.remove('hidden');
+      }
+    } catch (err) {
+      BYTECODE = null;
+      el.byteLen.textContent = 'invalid';
+      el.bytePreview.textContent = String(RAW_BYTECODE);
+      el.byteWarn.textContent = err.message;
+      el.byteWarn.classList.remove('hidden');
+      setStatus('err', 'Payload problem: ' + err.message);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+   * Wallet plumbing
+   * ------------------------------------------------------------------ */
+  function hasProvider() {
+    return typeof window.ethereum !== 'undefined' && window.ethereum !== null;
+  }
+
+  function rpc(method, params) {
+    return window.ethereum.request({
+      method: method,
+      params: params || []
+    });
+  }
+
+  function render() {
+    if (!hasProvider()) {
+      el.deployBtn.textContent = 'Wallet not detected';
+      el.deployBtn.disabled = true;
+      return;
+    }
+    if (!BYTECODE) {
+      el.deployBtn.textContent = 'Payload invalid';
+      el.deployBtn.disabled = true;
+      return;
+    }
+    el.deployBtn.disabled = busy;
+    el.deployBtn.textContent = busy
+      ? 'Working\u2026'
+      : (account ? 'Deploy contract' : 'Connect & Deploy');
+  }
+
+  async function refreshChain() {
+    try {
+      chainId = await rpc('eth_chainId');
+    } catch (err) {
+      chainId = null;
+    }
+    var meta = chainId ? CHAINS[chainId] : null;
+    el.chainPill.textContent = chainId
+      ? (meta ? meta.name + ' (' + parseInt(chainId, 16) + ')' : 'Chain ' + parseInt(chainId, 16))
+      : 'Unknown';
+  }
+
+  async function syncAccount() {
+    if (!hasProvider()) return;
+    try {
+      var accounts = await rpc('eth_accounts');
+      account = accounts && accounts.length ? accounts[0] : null;
+    } catch (err) {
+      account = null;
+    }
+    el.accountPill.textContent = account ? shortAddr(account) : 'Not connected';
+    render();
+  }
+
+  function mapError(err) {
+    if (!err) return 'Unknown error.';
+    var code = err.code;
+    var msg = (err.message || '').toString();
+    if (code === 4001 || /user rejected|denied/i.test(msg)) {
+      return 'Rejected in wallet. Nothing was sent.';
+    }
+    if (/insufficient funds/i.test(msg)) {
+      return 'Insufficient funds for gas on this network.';
+    }
+    if (/gas required exceeds allowance|intrinsic gas/i.test(msg)) {
+      return 'Gas estimation failed — the init code may revert. You can still try a manual gas limit.';
+    }
+    if (/nonce/i.test(msg)) {
+      return 'Nonce conflict. Wait for pending transactions, then retry.';
+    }
+    return msg || 'Request failed.';
+  }
+
+  async function estimateGas(from, data) {
+    try {
+      var est = await rpc('eth_estimateGas', [{ from: from, data: data }]);
+      var value = Math.ceil(parseInt(est, 16) * 1.25);
+      return '0x' + value.toString(16);
+    } catch (err) {
+      setStatus('warn', 'Estimation failed (' + mapError(err) + '). Falling back to a fixed gas limit.');
+      return '0x' + FALLBACK_GAS.toString(16);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+   * Deploy flow
+   * ------------------------------------------------------------------ */
+  async function deploy() {
+    if (busy || !BYTECODE) return;
+
+    if (!hasProvider()) {
+      setStatus('err', 'No wallet found. Open this page inside the MetaMask in-app browser, then reload.');
+      return;
+    }
+
+    busy = true;
+    render();
+
+    try {
+      if (!account) {
+        setStatus('warn', 'Requesting account access\u2026');
+        var accounts = await rpc('eth_requestAccounts');
+        if (!accounts || !accounts.length) throw new Error('No account was authorized.');
+        account = accounts[0];
+        el.accountPill.textContent = shortAddr(account);
+      }
+
+      await refreshChain();
+      var explorer = explorerFor(chainId);
+
+      if (!explorer) {
+        setStatus('warn', 'Unknown network — double-check it before confirming in your wallet.');
+      }
+
+      setStatus('warn', 'Estimating gas\u2026');
+      var gas = await estimateGas(account, BYTECODE.data);
+
+      setStatus('warn', 'Confirm the deployment in your wallet\u2026');
+      var hash = await rpc('eth_sendTransaction', [{
+        from: account,
+        data: BYTECODE.data,
+        gas: gas
+      }]);
+
+      lastTxHash = hash;
+      el.resultCard.classList.remove('hidden');
+      el.txLink.textContent = shortAddr(hash);
+      el.txLink.href = explorer ? explorer + '/tx/' + hash : '#';
+      el.addrText.textContent = 'pending\u2026';
+      setStatus('warn', 'Broadcast. Waiting for confirmation\u2026<br><code>' + hash + '</code>');
+
+      var receipt = await waitForReceipt(hash);
+
+      if (!receipt) {
+        setStatus('warn', 'Still pending after ' + Math.round(POLL_TRIES * POLL_INTERVAL / 1000) +
+          's. Hash:<br><code>' + hash + '</code>');
+        return;
+      }
+
+      if (receipt.status === '0x1' || receipt.status === 1) {
+        var addr = receipt.contractAddress;
+        lastAddress = addr || null;
+        if (addr) {
+          el.addrText.textContent = addr;
+          el.addrText.title = addr;
+          if (explorer) el.openExplorer.dataset.url = explorer + '/address/' + addr;
+          setStatus('ok', 'Deployed in block ' + parseInt(receipt.blockNumber, 16) +
+            '.<br><code>' + addr + '</code>');
+        } else {
+          el.addrText.textContent = 'not returned';
+          setStatus('ok', 'Transaction succeeded in block ' + parseInt(receipt.blockNumber, 16) +
+            ', but no contract address was returned.');
         }
+      } else {
+        setStatus('err', 'Transaction reverted in block ' + parseInt(receipt.blockNumber, 16) +
+          '. Init code likely failed.<br><code>' + hash + '</code>');
+      }
+    } catch (err) {
+      setStatus('err', mapError(err));
+    } finally {
+      busy = false;
+      render();
+    }
+  }
 
-        btn.onclick = async () => {
-            try {
-                statDisp.innerText = "Requesting Wallet...";
-                const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-                const account = accounts[
+  async function waitForReceipt(hash) {
+    for (var i = 0; i < POLL_TRIES; i++) {
+      await sleep(POLL_INTERVAL);
+      try {
+        var receipt = await rpc('eth_getTransactionReceipt', [hash]);
+        if (receipt) return receipt;
+      } catch (err) {
+        /* transient RPC hiccup — keep polling */
+      }
+    }
+    return null;
+  }
+
+  /* ------------------------------------------------------------------
+   * Clipboard
+   * ------------------------------------------------------------------ */
+  async function copyText(text, label) {
+    if (!text || text === '\u2014') {
+      toast('Nothing to copy yet');
+      return;
+    }
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      toast(label + ' copied');
+    } catch (err) {
+      toast('Copy failed — long-press to select');
+    }
+  }
+
+  /* ------------------------------------------------------------------
+   * Wiring
+   * ------------------------------------------------------------------ */
+  el.deployBtn.addEventListener('click', deploy);
+
+  el.copyTx.addEventListener('click', function () {
+    copyText(lastTxHash, 'Hash');
+  });
+
+  el.copyAddr.addEventListener('click', function () {
+    copyText(lastAddress, 'Address');
+  });
+
+  el.openExplorer.addEventListener('click', function () {
+    var target = el.openExplorer.dataset.url ||
+      (lastTxHash && explorerFor(chainId) ? explorerFor(chainId) + '/tx/' + lastTxHash : '');
+    if (target) window.open(target, '_blank', 'noopener');
+    else toast('No explorer for this network');
+  });
+
+  if (hasProvider()) {
+    window.ethereum.on('accountsChanged', function (accounts) {
+      account = accounts && accounts.length ? accounts[0] : null;
+      el.accountPill.textContent = account ? shortAddr(account) : 'Not connected';
+      render();
+    });
+    window.ethereum.on('chainChanged', function (id) {
+      chainId = id;
+      var meta = CHAINS[id];
+      el.chainPill.textContent = meta ? meta.name + ' (' + parseInt(id, 16) + ')' : 'Chain ' + parseInt(id, 16);
+    });
+    window.ethereum.on('disconnect', function () {
+      account = null;
+      el.accountPill.textContent = 'Not connected';
+      render();
+    });
+  }
+
+  preparePayload();
+  render();
+
+  if (!hasProvider()) {
+    setStatus('warn', 'No injected wallet detected. Open this file in the MetaMask app browser (Android: MetaMask \u2192 Browser tab).');
+  } else {
+    syncAccount().then(refreshChain);
+  }
+})();
+</script>
+</body>
+</html>
