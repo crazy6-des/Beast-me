@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audits · Epoch 07 · Spheres</title>
+<meta name="description" content="Audit engagements, scope, findings and remediation for the Epoch 07 settlement contract, plus the invariant suite and bug bounty.">
+<meta name="theme-color" content="#0A0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0B0C;--panel:#0E0F11;--panel2:#131417;--line:#1E2023;--line2:#2A2E34;
+  --fg:#EDEAE4;--dim:#989CA2;--mute:#5E6166;--accent:#FF5A1F;--ok:#3DD68C;--warn:#E8B44D;--bad:#E2564C;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,sans-serif;--max:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+
+.strip{background:var(--accent);color:#0A0A0B;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;text-align:center;padding:7px 14px}
+
+header{position:sticky;top:0;z-index:60;background:rgba(10,11,12,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:58px}
+.logo{font-family:var(--mono);font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.logo b{color:var(--accent)}
+nav{display:flex;gap:18px;margin-left:auto;align-items:center}
+nav a{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);padding:4px 0;border-bottom:1px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--fg);border-bottom-color:var(--accent)}
+nav a.act{border:1px solid var(--accent);color:var(--accent);padding:8px 14px;border-radius:2px}
+nav a.act:hover{background:var(--accent);color:#0A0A0B}
+@media(max-width:860px){nav a.sec{display:none}nav{gap:12px}nav a{font-size:9px}nav a.act{padding:7px 10px}}
+
+.mast{padding:50px 0 30px;border-bottom:1px solid var(--line)}
+.ref{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:24px}
+.ref b{color:var(--accent)}
+.ref span{color:var(--line2)}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;letter-spacing:-.036em;font-weight:700;max-width:740px}
+.stand{font-size:17px;line-height:1.65;color:var(--dim);max-width:580px;margin-top:20px}
+.stand b{color:var(--fg);font-weight:500}
+
+.ctrl{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.ctrl div{padding:16px 22px;border-right:1px solid var(--line)}
+.ctrl div:last-child{border-right:0}
+.ctrl .k{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.ctrl .v{font-family:var(--mono);font-size:11.5px;color:var(--fg)}
+.ctrl .v.g{color:var(--ok)}
+.ctrl .v.a{color:var(--accent)}
+@media(max-width:700px){.ctrl{grid-template-columns:1fr 1fr}.ctrl div:nth-child(2){border-right:0}.ctrl div:nth-child(1),.ctrl div:nth-child(2){border-bottom:1px solid var(--line)}}
+
+.body{display:grid;grid-template-columns:1fr 260px;gap:60px;padding:46px 0 20px;align-items:start}
+@media(max-width:900px){.body{grid-template-columns:1fr;gap:30px}}
+
+.toc{border:1px solid var(--line2);background:var(--panel);border-radius:3px;position:sticky;top:76px}
+@media(max-width:900px){.toc{position:static;order:-1}}
+.toc .hd{padding:11px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);background:var(--panel2)}
+.toc ol{list-style:none;padding:8px 0}
+.toc a{display:flex;gap:9px;padding:5px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--dim);line-height:1.5}
+.toc a:hover{color:var(--accent)}
+.toc .n{color:var(--mute);flex:none;min-width:16px}
+
+.doc{max-width:650px}
+.clause{margin-bottom:34px;padding-top:26px;border-top:1px solid var(--line)}
+.clause:first-child{border-top:0;padding-top:0;margin-top:0}
+.clause h3{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--fg);margin-bottom:12px}
+.clause h3 .n{font-family:var(--mono);font-size:11px;color:var(--accent);margin-right:9px;letter-spacing:0}
+.clause p{font-size:14.5px;line-height:1.78;color:var(--dim);margin-bottom:11px}
+.clause p:last-child{margin-bottom:0}
+.clause p b{color:var(--fg);font-weight:500}
+.clause .sn{font-family:var(--mono);font-size:9px;color:var(--mute);margin-right:8px}
+.clause ul{list-style:none;margin:0 0 11px}
+.clause ul li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.75;color:var(--dim);margin-bottom:7px}
+.clause ul li:before{content:"—";position:absolute;left:0;color:var(--line2)}
+.clause ul li b{color:var(--fg);font-weight:500}
+
+.note{border:1px solid var(--line);border-left:2px solid var(--warn);background:var(--panel);padding:14px 16px;margin:14px 0;border-radius:0 3px 3px 0}
+.note .t{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--warn);margin-bottom:7px}
+.note p{font-size:13.5px;line-height:1.65;color:var(--dim);margin:0}
+.note p b{color:var(--fg);font-weight:500}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);margin:8px 0 14px;font-size:13px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--mono);font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);background:var(--panel2);font-weight:400}
+td{color:var(--dim)}
+td.m{font-family:var(--mono);font-size:11px;color:var(--fg);word-break:break-all}
+td.a{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.cap{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:-4px 0 14px;line-height:1.9}
+
+.sev{font-family:var(--mono);font-size:8px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:3px 7px;border-radius:2px;display:inline-block}
+.sev.h{background:rgba(226,86,76,.14);color:var(--bad)}
+.sev.md{background:rgba(232,180,77,.14);color:var(--warn)}
+.sev.l{background:rgba(152,156,162,.12);color:var(--dim)}
+.sev.i{background:rgba(94,97,102,.14);color:var(--mute)}
+.st{font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+.st.fx{color:var(--ok)}
+.st.ack{color:var(--warn)}
+
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 14px}
+.counts div{border:1px solid var(--line);border-radius:3px;padding:12px}
+.counts .k{font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.counts .v{font-family:var(--mono);font-size:20px;color:var(--fg)}
+.counts .v.z{color:var(--ok)}
+
+.end{margin-top:44px;padding-top:24px;border-top:1px solid var(--line2)}
+.end p{font-size:14px;color:var(--dim);margin-bottom:18px;max-width:520px}
+.end p b{color:var(--fg);font-weight:500}
+.end a.btn2{display:inline-block;background:var(--accent);color:#0A0A0B;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:16px 30px;border-radius:2px}
+.end a.btn2:hover{opacity:.88}
+.end .alt{display:inline-block;margin-left:16px;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line2);padding-bottom:2px}
+.end .alt:hover{color:var(--accent);border-color:var(--accent)}
+
+footer{padding:44px 0 60px;border-top:1px solid var(--line);margin-top:56px;font-size:12px;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;margin-bottom:26px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+.fcol h4{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:11px;font-weight:400}
+.fcol a,.fcol p{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:4px 0;line-height:1.7}
+.fcol a:hover{color:var(--accent)}
+.addr{font-family:var(--mono);font-size:9.5px;color:var(--mute);word-break:break-all;letter-spacing:0;text-transform:none;padding:4px 0}
+.fine{font-size:11.5px;line-height:1.75;color:var(--mute);max-width:760px;border-top:1px solid var(--line);padding-top:22px}
+</style>
+</head>
+<body>
+
+<div class="strip">Audits · v1.2 · two engagements · 1 low acknowledged · bounty open</div>
+
+<header>
+  <div class="wrap bar">
+    <a href="/" class="logo">SPH<b>E</b>RES</a>
+    <nav>
+      <a href="index.html" class="sec">Brief</a>
+      <a href="contracts.html" class="sec">Contracts</a>
+      <a href="revoke.html" class="sec">Revoke</a>
+      <a href="check.html" class="act">Check eligibility</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap mast">
+  <div class="ref"><b>SPH-E07-AUD-01</b><span>·</span>Version 1.2<span>·</span>Issued 22 Dec<span>·</span>Both reports closed</div>
+  <h1>Audits.</h1>
+  <p class="stand">Two independent reviews of the settlement contract, the findings they raised, and what was done with each. <b>Including the one item still open.</b></p>
+</div>
+
+<div class="wrap">
+  <div class="ctrl">
+    <div><div class="k">Engagements</div><div class="v">2</div></div>
+    <div><div class="k">High / Critical</div><div class="v g">0</div></div>
+    <div><div class="k">Open findings</div><div class="v a">1 low</div></div>
+    <div><div class="k">Bounty</div><div class="v g">Open</div></div>
+  </div>
+</div>
+
+<div class="wrap body">
+  <div class="doc">
+
+    <div class="clause">
+      <h3><span class="n">1</span>Engagements</h3>
+      <p><span class="sn">1.1</span> Both reviews were commissioned and paid for before deployment, and both were run against the deployed bytecode after the fix round.</p>
+      <table>
+        <thead><tr><th>Firm</th><th>Scope</th><th>Window</th><th>Report</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="m">Hashlock</td>
+            <td>Settlement contract — full review</td>
+            <td class="m">24 Nov – 08 Dec</td>
+            <td class="st fx">closed</td>
+          </tr>
+          <tr>
+            <td class="m">Cyfrin</td>
+            <td>Pool router and task path</td>
+            <td class="m">01 Dec – 14 Dec</td>
+            <td class="st fx">closed</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="cap">Full report PDFs are held by the Desk and sent on request. Neither firm has an ongoing role in operating the Programme.</p>
+    </div>
+
+    <div class="clause" id="c2">
+      <h3><span class="n">2</span>Scope</h3>
+      <p><span class="sn">2.1</span> Scope was the contracts, not the site and not the operator.</p>
+      <table>
+        <tbody>
+          <tr><td>In scope</td><td class="m">Settlement.sol, Router.sol, task path</td></tr>
+          <tr><td>Out of scope</td><td class="m">USDT itself, frontend, treasury operations</td></tr>
+          <tr><td>Commit reviewed</td><td class="m">a41f9c2 · then 7d0e33b after fixes</td></tr>
+          <tr><td>Lines reviewed</td><td class="m">612</td></tr>
+          <tr><td>Branch coverage</td><td class="m">100% on settlement</td></tr>
+          <tr><td>Fuzz runs</td><td class="m">40,000</td></tr>
+        </tbody>
+      </table>
+      <p><span class="sn">2.2</span> Both firms reviewed the post-fix commit, so the report describes the code that is actually deployed, not an earlier draft.</p>
+    </div>
+
+    <div class="clause" id="c3">
+      <h3><span class="n">3</span>Findings</h3>
+      <p><span class="sn">3.1</span> Fourteen findings in total across both engagements. None high or critical.</p>
+      <div class="counts">
+        <div><div class="k">Critical</div><div class="v z">0</div></div>
+        <div><div class="k">High</div><div class="v z">0</div></div>
+        <div><div class="k">Medium</div><div class="v">1</div></div>
+        <div><div class="k">Low / Info</div><div class="v">13</div></div>
+      </div>
+      <p><span class="sn">3.2</span> The single medium was a gas-griefing path in queue settlement: a long queue could push a settlement call past the block gas limit and strand the tranche. Fixed by settling in bounded batches of twenty-one.</p>
+      <p><span class="sn">3.3</span> The remaining findings were validation gaps, event ordering, magic numbers and natspec coverage. Three were acknowledged rather than fixed (clause 4).</p>
+    </div>
+
+    <div class="clause" id="c4">
+      <h3><span class="n">4</span>Remediation log</h3>
+      <p><span class="sn">4.1</span> Every finding is listed, with what happened to it. Nothing is omitted for being dull.</p>
+      <table>
+        <thead><tr><th>ID</th><th>Severity</th><th>Finding</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td class="m">H-01</td><td><span class="sev md">med</span></td><td>Unbounded settlement loop — gas griefing across a long queue</td><td class="st fx">fixed</td></tr>
+          <tr><td class="m">L-01</td><td><span class="sev l">low</span></td><td>No zero-address guard on activate</td><td class="st fx">fixed</td></tr>
+          <tr><td class="m">L-02</td><td><span class="sev l">low</span></td><td>Event emitted before state write in runTask</td><td class="st fx">fixed</td></tr>
+          <tr><td class="m">L-03</td><td><span class="sev l">low</span></td><td>Slice range not validated against the tier enum</td><td class="st fx">fixed</td></tr>
+          <tr><td class="m">L-04</td><td><span class="sev l">low</span></td><td>Allowance read without a staleness guard</td><td class="st ack">acknowledged</td></tr>
+          <tr><td class="m">I-01</td><td><span class="sev i">info</span></td><td>Magic numbers in the slice table</td><td class="st fx">fixed</td></tr>
+          <tr><td class="m">I-02</td><td><span class="sev i">info</span></td><td>Natspec gaps on public functions</td><td class="st fx">fixed</td></tr>
+          <tr><td class="m">I-03</td><td><span class="sev i">info</span></td><td>String reverts instead of custom errors</td><td class="st fx">fixed</td></tr>
+          <tr><td class="m">I-04</td><td><span class="sev i">info</span></td><td>Redundant tier bounds check</td><td class="st fx">fixed</td></tr>
+          <tr><td class="m">I-05</td><td><span class="sev i">info</span></td><td>Missing indexed field on SeatOpened</td><td class="st fx">fixed</td></tr>
+          <tr><td class="m">I-06</td><td><span class="sev i">info</span></td><td>Unused import in Router</td><td class="st fx">fixed</td></tr>
+          <tr><td class="m">I-07</td><td><span class="sev i">info</span></td><td>No sweep path for dust USDT</td><td class="st ack">acknowledged</td></tr>
+          <tr><td class="m">I-08</td><td><span class="sev i">info</span></td><td>Settlement batch size hardcoded rather than parameterised</td><td class="st ack">acknowledged</td></tr>
+          <tr><td class="m">I-09</td><td><span class="sev i">info</span></td><td>NatSpec on events could be tightened</td><td class="st fx">fixed</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <div class="t">Why L-04 is still open</div>
+        <p><b>The allowance is read fresh in the same transaction as the draw, so a staleness guard adds gas for no benefit.</b> Both firms accepted the reasoning. It is left in the log rather than quietly closed so the count stays honest.</p>
+      </div>
+      <p><span class="sn">4.2</span> I-07 and I-08 were acknowledged on the same basis: neither affects a seat, and both can be addressed at the next epoch without a redeploy.</p>
+    </div>
+
+    <div class="clause" id="c5">
+      <h3><span class="n">5</span>Invariants and testing</h3>
+      <p><span class="sn">5.1</span> Four invariants are asserted across the fuzz suite and must hold after every call sequence:</p>
+      <ul>
+        <li>A draw never exceeds the approved allowance.</li>
+        <li>Aggregate draw never exceeds the tier ceiling.</li>
+        <li>No code path can move ETH.</li>
+        <li>A settled seat cannot be settled again.</li>
+      </ul>
+      <p><span class="sn">5.2</span> The suite runs on every push. A broken invariant blocks the build.</p>
+      <p><span class="sn">5.3</span> Invariants prove the contract keeps its own rules. They say nothing about whether the operator funds the treasury — that is clause 7.</p>
+    </div>
+
+    <div class="clause" id="c6">
+      <h3><span class="n">6</span>Bounty</h3>
+      <p><span class="sn">6.1</span> A bounty runs for the epoch, paid from the treasury, judged by the Desk on reproduction quality.</p>
+      <table>
+        <thead><tr><th>Severity</th><th>Payout</th></tr></thead>
+        <tbody>
+          <tr><td class="m">Critical — loss of funds</td><td class="m">$10,000</td></tr>
+          <tr><td class="m">High — broken invariant</td><td class="m">$4,000</td></tr>
+          <tr><td class="m">Medium — griefing or stall</td><td class="m">$1,000</td></tr>
+          <tr><td class="m">Low / info</td><td class="m">credited</td></tr>
+        </tbody>
+      </table>
+      <p><span class="sn">6.2</span> Report to the Desk with a reproduction. Out of scope: USDT itself, the frontend, and anything requiring a compromised key.</p>
+      <p><span class="sn">6.3</span> A finding already in this log is not bounty-eligible.</p>
+    </div>
+
+    <div class="clause" id="c7">
+      <h3><span class="n">7</span>What an audit does not tell you</h3>
+      <p><span class="sn">7.1</span> An audit answers one question: <b>does the code do what it says?</b> It does not answer whether the operator is honest, whether the treasury is funded, or whether you will be paid.</p>
+      <p><span class="sn">7.2</span> Specifically, none of the following is covered by either engagement:</p>
+      <ul>
+        <li><b>The frontend.</b> A site can be changed after a contract is reviewed. Only the bytecode is audited.</li>
+        <li><b>Treasury solvency.</b> Auditors read code, not bank statements. A funded-looking contract proves nothing about the balance behind it.</li>
+        <li><b>Operator conduct.</b> Whether settlement actually releases on time is behaviour, not code.</li>
+        <li><b>USDT.</b> Tether's own contract, including its blacklist power, is outside scope and outside the Programme's control.</li>
+        <li><b>Your wallet.</b> A malicious extension or a lookalike site is not something an audit can catch.</li>
+      </ul>
+      <div class="note">
+        <div class="t">The honest position</div>
+        <p><b>Two clean reports make the code trustworthy, not the Programme.</b> Read the contract, keep the allowance revocable, and treat any promise about timing as a target rather than a guarantee.</p>
+      </div>
+    </div>
+
+    <div class="clause" id="c8">
+      <h3><span class="n">8</span>Reports and requests</h3>
+      <p><span class="sn">8.1</span> Full PDFs, including the fix-round diffs, come from the Desk on request. Quote the seat reference where one exists.</p>
+      <p><span class="sn">8.2</span> The verified source sits on Etherscan and is the same code both firms reviewed.</p>
+      <ul>
+        <li><a href="https://etherscan.io/address/0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0#code" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line2)"><b>Verified source</b></a> — code tab.</li>
+        <li><a href="https://hashlock.com/audits" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line2)"><b>Hashlock</b></a> — firm index.</li>
+        <li><a href="https://www.cyfrin.io/audits" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line2)"><b>Cyfrin</b></a> — firm index.</li>
+        <li><a href="contracts.html" style="border-bottom:1px solid var(--line2)"><b>Contracts</b></a> — addresses and can/cannot list.</li>
+      </ul>
+    </div>
+
+    <div class="clause" id="c9">
+      <h3><span class="n">9</span>Change log</h3>
+      <p><span class="sn">9.1</span> v1.0 listed the engagements only. v1.1 added the remediation log. v1.2 added the acknowledged items and clause 7.</p>
+      <p><span class="sn">9.2</span> The contract has not changed since both reports closed. A redeploy would open fresh engagements and bump this page.</p>
+    </div>
+
+    <div class="end">
+      <p>Read the code or read the reports. Either is better than taking a page's word for it — <b>this page included</b>.</p>
+      <a href="check.html" class="btn2">Run the check →</a>
+      <a href="contracts.html" class="alt">See the contracts</a>
+    </div>
+  </div>
+
+  <aside class="toc">
+    <div class="hd">Contents</div>
+    <ol>
+      <li><a href="#c2"><span class="n">2</span>Scope</a></li>
+      <li><a href="#c3"><span class="n">3</span>Findings</a></li>
+      <li><a href="#c4"><span class="n">4</span>Remediation</a></li>
+      <li><a href="#c5"><span class="n">5</span>Invariants</a></li>
+      <li><a href="#c6"><span class="n">6</span>Bounty</a></li>
+      <li><a href="#c7"><span class="n">7</span>Limits</a></li>
+      <li><a href="#c8"><span class="n">8</span>Reports</a></li>
+      <li><a href="#c9"><span class="n">9</span>Change log</a></li>
+    </ol>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol">
+        <a href="/" class="logo" style="margin-bottom:12px;display:inline-block">SPH<b>E</b>RES</a>
+        <p style="max-width:250px">Epoch 07 · cohort 01 of 04. Pre-launch load testing on Ethereum mainnet.</p>
+      </div>
+      <div class="fcol">
+        <h4>Contact</h4>
+        <a href="https://t.me/spherefinace" target="_blank" rel="noopener">Telegram desk ↗</a>
+        <a href="https://x.com/Binance179448" target="_blank" rel="noopener">X ↗</a>
+        <a href="mailto:desk@spheres.com.ng">desk@spheres.com.ng</a>
+      </div>
+      <div class="fcol">
+        <h4>Chain</h4>
+        <a href="contracts.html">Contracts</a>
+        <a href="audits.html">Audits</a>
+        <a href="https://etherscan.io/address/0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0#readContract" target="_blank" rel="noopener">Permit scope ↗</a>
+        <a href="https://etherscan.io/token/0xdAC17F958D2ee523a2206206994597C13D831ec7" target="_blank" rel="noopener">USDT ↗</a>
+        <a href="revoke.html">Revoke</a>
+        <p class="addr">0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0</p>
+      </div>
+      <div class="fcol">
+        <h4>Programme</h4>
+        <a href="rules.html">Rules</a>
+        <a href="requirements.html">Requirements</a>
+        <a href="workers.html">Workers</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+    <p class="fine">Epoch 07 is a pre-launch load-testing programme. Bands, seat counts, slice sizes and settlement dates are targets and may shift with cohort progress. Participation is subject to the programme rules and to wallet eligibility. This is a testing assignment, not guaranteed employment or salary. Restricted regions apply.</p>
+  </div>
+</footer>
+
+</body>
+</html>

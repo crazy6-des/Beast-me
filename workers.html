@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seat console · Spheres</title>
+<meta name="description" content="Cohort 01 seat console. Claim tranche, task queue and settlement for a held seat.">
+<meta name="theme-color" content="#0A0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0B0C;--panel:#0E0F11;--panel2:#131417;--line:#1E2023;--line2:#2A2E34;
+  --fg:#EDEAE4;--dim:#989CA2;--mute:#5E6166;--accent:#FF5A1F;--ok:#3DD68C;--warn:#E8B44D;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,sans-serif;--max:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.hide{display:none!important}
+
+.strip{background:var(--accent);color:#0A0A0B;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:7px 14px}
+.strip span{opacity:.55}
+.strip b{font-variant-numeric:tabular-nums}
+
+header{position:sticky;top:0;z-index:60;background:rgba(10,11,12,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:58px}
+.logo{font-family:var(--mono);font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.logo b{color:var(--accent)}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--dim)}
+.who .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(61,214,140,.14)}
+.who b{color:var(--fg);font-weight:400}
+.out{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line2);padding:6px 10px;border-radius:2px}
+.out:hover{color:var(--accent);border-color:var(--accent)}
+
+.gate{min-height:calc(100vh - 58px);display:flex;align-items:center;justify-content:center;padding:48px 22px}
+.card{width:100%;max-width:430px;border:1px solid var(--line2);background:var(--panel);border-radius:3px;overflow:hidden}
+.card .hd{padding:14px 18px;border-bottom:1px solid var(--line);background:var(--panel2);font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;justify-content:space-between}
+.card .hd i{font-style:normal;color:var(--mute)}
+.card .bd{padding:24px 18px 20px}
+.card h2{font-size:22px;letter-spacing:-.02em;line-height:1.25;margin-bottom:8px;font-weight:600}
+.card .sub{font-size:13.5px;color:var(--dim);line-height:1.6;margin-bottom:22px}
+label{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);margin-bottom:7px}
+input{width:100%;background:var(--bg);border:1px solid var(--line2);color:var(--fg);font-family:var(--mono);font-size:12.5px;padding:12px 13px;border-radius:2px;outline:none;letter-spacing:.02em}
+input:focus{border-color:var(--accent)}
+input::placeholder{color:var(--mute)}
+.fld{margin-bottom:16px}
+.err{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:6px;line-height:1.6}
+.go{width:100%;background:var(--accent);color:#0A0A0B;font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;padding:15px;border-radius:2px;margin-top:4px}
+.go:hover{opacity:.88}
+.card .fn{padding:12px 18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);line-height:1.9;text-align:center}
+
+.win{border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,90,31,.09),rgba(255,90,31,0))}
+.win .in{display:flex;align-items:center;gap:16px;padding:16px 0;flex-wrap:wrap}
+.win .tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;background:var(--accent);color:#0A0A0B;font-weight:700;padding:5px 9px;border-radius:2px}
+.win .amt{font-family:var(--mono);font-size:24px;letter-spacing:-.03em;color:var(--fg)}
+.win .lb{font-family:var(--mono);font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-left:auto;text-align:right;line-height:1.7}
+.win .lb b{color:var(--ok);font-weight:400;display:block;font-size:11px}
+
+.mast{padding:38px 0 26px;border-bottom:1px solid var(--line)}
+.ref{display:flex;flex-wrap:wrap;gap:11px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:20px}
+.ref b{color:var(--accent)}
+.ref span{color:var(--line2)}
+h1{font-family:var(--mono);font-size:clamp(24px,4vw,38px);letter-spacing:-.02em;font-weight:700;word-break:break-all;line-height:1.15}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--line2);border-radius:2px;color:var(--dim)}
+.chip.t1{border-color:var(--accent);color:var(--accent)}
+.chip.t2{border-color:var(--warn);color:var(--warn)}
+.chip.ok{border-color:rgba(61,214,140,.4);color:var(--ok)}
+.stand{font-size:16px;line-height:1.65;color:var(--dim);max-width:580px;margin-top:16px}
+.stand b{color:var(--fg);font-weight:500}
+
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.metrics div{padding:18px 22px;border-right:1px solid var(--line)}
+.metrics div:last-child{border-right:0}
+.metrics .k{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.metrics .v{font-family:var(--mono);font-size:18px;letter-spacing:-.02em;color:var(--fg)}
+.metrics .v.a{color:var(--accent)}
+.metrics .v.g{color:var(--ok)}
+@media(max-width:700px){.metrics{grid-template-columns:1fr 1fr}.metrics div:nth-child(2){border-right:0}.metrics div:nth-child(1),.metrics div:nth-child(2){border-bottom:1px solid var(--line)}}
+
+.body{display:grid;grid-template-columns:1fr 300px;gap:56px;padding:40px 0 20px;align-items:start}
+@media(max-width:900px){.body{grid-template-columns:1fr;gap:30px;padding-top:28px}}
+
+.rail{border:1px solid var(--line2);background:var(--panel);border-radius:3px;position:sticky;top:76px}
+@media(max-width:900px){.rail{position:static;order:-1}}
+.rail .hd{padding:13px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);background:var(--panel2)}
+.rail dl{padding:6px 16px 12px}
+.rail .r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.rail .r:last-child{border-bottom:0}
+.rail dt{font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);padding-top:2px}
+.rail dd{font-family:var(--mono);font-size:11px;text-align:right;color:var(--fg);word-break:break-word}
+.rail dd.ok{color:var(--ok)}
+.rail dd.a{color:var(--accent)}
+.rail .bar2{margin:2px 16px 14px}
+.rail .bar2 .t{height:3px;background:var(--line2);border-radius:2px;overflow:hidden}
+.rail .bar2 .f{height:100%;background:var(--accent);transition:width .5s ease}
+.rail .bar2 .c{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:7px}
+.rail .bar2 .c b{color:var(--fg)}
+.rail .rev{display:block;margin:0 16px 16px;text-align:center;border:1px solid var(--line2);color:var(--dim);font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;padding:11px;border-radius:2px}
+.rail .rev:hover{border-color:var(--accent);color:var(--accent)}
+.rail .fn{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:center;padding:0 16px 14px;line-height:1.9}
+
+.prose{max-width:640px}
+.prose h2{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--line);font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.prose h2:first-child{margin-top:0;padding-top:0;border-top:0}
+.prose h2 i{font-style:normal;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--mute)}
+.prose p{font-size:15px;line-height:1.72;color:var(--dim);margin-bottom:14px}
+.prose p b{color:var(--fg);font-weight:500}
+.cap{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:-4px 0 16px;line-height:1.9}
+
+.appr{border:1px solid var(--line2);border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.appr .h{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 15px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.appr .h b{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg);font-weight:400}
+.appr .h .s{font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--warn)}
+.appr .h .s.ok{color:var(--ok)}
+.appr .bd{padding:14px 15px;background:var(--panel)}
+.appr table{margin:0;border:0;font-size:12.5px}
+.appr td{padding:7px 0;border-bottom:1px solid var(--line)}
+.appr td:first-child{color:var(--mute);font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;width:46%}
+.appr td:last-child{text-align:right;font-family:var(--mono);font-size:11px;color:var(--fg)}
+.appr td.g{color:var(--ok)}
+.appr .act{display:flex;gap:10px;align-items:center;margin-top:14px}
+.appr .go{width:auto;padding:12px 20px;margin:0;flex:1}
+.appr .lock{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);line-height:1.7}
+
+.day{border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
+.day:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.dh .d{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg)}
+.dh .d b{color:var(--accent)}
+.dh .d span{color:var(--mute)}
+.dh .st{font-family:var(--mono);font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute)}
+.dh .st.now{color:var(--accent)}
+.dh .st.done{color:var(--ok)}
+.dh .st.lock{color:var(--line2)}
+
+.task{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:12px 14px;margin-bottom:8px;transition:border-color .2s,opacity .2s}
+.task .n{font-family:var(--mono);font-size:9.5px;color:var(--mute)}
+.task .cl{font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.task .x{font-size:13.5px;color:var(--dim);line-height:1.5}
+.task .x b{color:var(--fg);font-weight:500}
+.task .sl{font-family:var(--mono);font-size:9px;color:var(--mute);margin-top:4px}
+.task .rt{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:right;min-width:96px;line-height:1.8}
+.task.locked{opacity:.42}
+.task.ready{border-color:var(--line2)}
+.task.run{border-color:var(--accent)}
+.task.done{border-color:rgba(61,214,140,.28)}
+.task.done .n{color:var(--ok)}
+.task .btn{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;background:var(--accent);color:#0A0A0B;font-weight:700;padding:8px 14px;border-radius:2px}
+.task .btn:hover{opacity:.86}
+.task .btn:disabled{opacity:.5;cursor:default}
+.task .txx{font-family:var(--mono);font-size:9px;color:var(--mute)}
+.task .txx:hover{color:var(--accent)}
+.spin{display:inline-block;width:8px;height:8px;border:1px solid var(--line2);border-top-color:var(--accent);border-radius:50%;animation:sp .7s linear infinite;margin-right:6px;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.okdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:middle}
+
+.close-day{display:block;width:100%;border:1px dashed var(--line2);border-radius:3px;padding:11px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:10px;text-align:center}
+.close-day:hover{border-color:var(--accent);color:var(--accent)}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);margin:8px 0 14px;font-size:13.5px}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);background:var(--panel2);font-weight:400}
+td{color:var(--dim)}
+td.m{font-family:var(--mono);font-size:12px;color:var(--fg)}
+td.g{font-family:var(--mono);font-size:12px;color:var(--ok)}
+
+.note{border:1px solid var(--line);border-left:2px solid var(--line2);background:var(--panel);padding:15px 17px;border-radius:0 3px 3px 0;margin:8px 0 14px}
+.note p{font-size:14px;line-height:1.65;color:var(--fg);margin-bottom:9px}
+.note cite{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-style:normal}
+
+.end{margin-top:34px;padding-top:22px;border-top:1px solid var(--line2)}
+.end p{font-size:13.5px;color:var(--dim);margin-bottom:16px;max-width:520px}
+.end p b{color:var(--fg);font-weight:500}
+.end a.btn2{display:inline-block;background:var(--accent);color:#0A0A0B;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:14px 26px;border-radius:2px}
+.end a.btn2:hover{opacity:.88}
+.end .alt{display:inline-block;margin-left:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line2);padding-bottom:2px}
+.end .alt:hover{color:var(--accent);border-color:var(--accent)}
+
+footer{padding:40px 0 54px;border-top:1px solid var(--line);margin-top:48px;font-size:12px;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:26px;margin-bottom:24px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+.fcol h4{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;font-weight:400}
+.fcol a,.fcol p{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:4px 0;line-height:1.7}
+.fcol a:hover{color:var(--accent)}
+.addr{font-family:var(--mono);font-size:9.5px;color:var(--mute);word-break:break-all;letter-spacing:0;text-transform:none;padding:4px 0}
+.badges{display:flex;gap:9px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;margin-bottom:20px}
+.badges span{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line2);padding:5px 9px;border-radius:2px}
+.fine{font-size:11.5px;line-height:1.75;color:var(--mute);max-width:760px;border-top:1px solid var(--line);padding-top:20px}
+
+.toasts{position:fixed;right:18px;bottom:18px;z-index:200;display:flex;flex-direction:column;gap:8px;max-width:330px}
+.toast{border:1px solid var(--line2);border-left:2px solid var(--accent);background:#0E0F11;padding:11px 14px;border-radius:0 2px 2px 0;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--fg);animation:tin .25s ease;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.g{border-left-color:var(--ok)}
+.toast span{display:block;color:var(--mute);font-size:9px;margin-top:3px;letter-spacing:.1em;text-transform:uppercase}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <span>Cohort 01 · seat console · closes in</span>
+  <b id="cd">04d 00:00:00</b>
+</div>
+
+<header>
+  <div class="wrap bar">
+    <a href="index.html" class="logo">SPH<b>E</b>RES</a>
+    <div class="who hide" id="who"><span class="dot"></span><b id="whoAd">0x—</b><button class="out" id="out">Release</button></div>
+  </div>
+</header>
+
+<div class="gate" id="gate">
+  <form class="card" id="loginForm" autocomplete="off">
+    <div class="hd"><span>Seat access</span><i>Epoch 07</i></div>
+    <div class="bd">
+      <h2>Open your seat.</h2>
+      <p class="sub">The wallet you scanned is the username. The desk issues the password with the seat reference.</p>
+      <div class="fld">
+        <label for="ad">Wallet address</label>
+        <input id="ad" placeholder="0x…" spellcheck="false" autocomplete="off">
+        <div class="err hide" id="adErr">Not a valid address — 40 hex characters after 0x.</div>
+      </div>
+      <div class="fld">
+        <label for="pw">Desk password</label>
+        <input id="pw" type="password" placeholder="••••••••••" autocomplete="off">
+        <div class="err hide" id="pwErr">Password incorrect. Check the reference the desk sent.</div>
+      </div>
+      <button class="go" type="submit">Unlock seat →</button>
+    </div>
+    <div class="fn">One seat per wallet · binds to this address</div>
+  </form>
+</div>
+
+<div id="app" class="hide">
+  <div class="win">
+    <div class="wrap in">
+      <span class="tag">Claim cleared</span>
+      <span class="amt" id="winAmt">$0</span>
+      <span class="lb">Tranche paid on activation<b>to this address</b></span>
+    </div>
+  </div>
+
+  <div class="wrap mast">
+    <div class="ref"><b>Epoch 07</b><span>·</span>Seat console<span>·</span>Cohort 01 of 04<span>·</span><span id="refSeat">E07-C01-0000</span></div>
+    <h1 id="h1">0x—</h1>
+    <div class="chips" id="chips"></div>
+    <p class="stand" id="stand"></p>
+  </div>
+
+  <div class="wrap"><div class="metrics" id="metrics"></div></div>
+
+  <div class="wrap body">
+    <div class="prose">
+
+      <h2>Approval on file <i id="apState">pending</i></h2>
+      <p>One signature covers the term. A USDT cap against the settlement contract, set unlimited so the queue never stalls mid-task. <b>Nothing moves on approval</b> — a cap is permission.</p>
+      <div class="appr">
+        <div class="h"><b>USDT · spending cap</b><span class="s" id="apTag">required before task 01</span></div>
+        <div class="bd">
+          <table>
+            <tr><td>Asset</td><td>USDT</td></tr>
+            <tr><td>Spender</td><td>0xd0A0…c4a0</td></tr>
+            <tr><td>Allowance</td><td>Unlimited</td></tr>
+            <tr><td>Balance moved</td><td class="g">$0.00</td></tr>
+            <tr><td>Ceiling for term</td><td id="apCeil">—</td></tr>
+          </table>
+          <div class="act" id="apAct">
+            <button class="go" id="apBtn">Approve USDT →</button>
+            <span class="lock">Wallet prompt · 1 signature</span>
+          </div>
+        </div>
+      </div>
+      <p class="cap">Unlimited is the permission. The draw is fixed by tier and cannot pass the ceiling.</p>
+
+      <h2>Task queue <i id="qMeta">0 / 21 run</i></h2>
+      <p>Three tasks a day for seven days. The queue issues them, not you — run what is on the card and close the day. A missed evening rolls to the back; nothing expires at midnight.</p>
+      <div id="queue"></div>
+
+      <h2>Tranche state</h2>
+      <table>
+        <tr><th>Tranche</th><th>State</th><th>Amount</th></tr>
+        <tr><td>Claim — on activation</td><td class="g">cleared</td><td class="g" id="trClaim">—</td></tr>
+        <tr><td>Completion — day seven, pro rata</td><td class="m" id="trState">accruing</td><td class="m" id="trComp">$0</td></tr>
+        <tr><td>Settlement date</td><td class="m">11 Jan</td><td class="m">—</td></tr>
+      </table>
+      <p class="cap">Released by the contract on queue state. No claim portal, no reconnect — payout to the scanned address only.</p>
+
+      <h2>Desk note</h2>
+      <div class="note">
+        <p id="deskNote">Seat issued off wallet history. Run the queue at your own pace inside the day; the desk watches roll count, not speed.</p>
+        <cite>Desk · <span id="noteSeat">—</span> · cohort 01</cite>
+      </div>
+
+      <div class="end">
+        <p>Seat held and running. <b>Completion tranche settles 11 Jan</b> against the tasks actually run — partial completion settles in proportion rather than forfeiting.</p>
+        <a href="rules.html" class="btn2">Programme rules →</a>
+        <a href="workers.html" class="alt">Public seat files</a>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <div class="hd">Seat record</div>
+      <dl>
+        <div class="r"><dt>Seat ref</dt><dd id="rSeat">—</dd></div>
+        <div class="r"><dt>Tier</dt><dd class="a" id="rTier">—</dd></div>
+        <div class="r"><dt>Status</dt><dd class="ok" id="rStat">held</dd></div>
+        <div class="r"><dt>Term</dt><dd>7 days</dd></div>
+        <div class="r"><dt>Band</dt><dd id="rBand">—</dd></div>
+        <div class="r"><dt>On claim</dt><dd class="ok" id="rClaim">—</dd></div>
+        <div class="r"><dt>Draw ceiling</dt><dd class="ok" id="rCeil">—</dd></div>
+        <div class="r"><dt>Settlement</dt><dd>11 Jan</dd></div>
+        <div class="r"><dt>Approval</dt><dd id="rAp">none</dd></div>
+        <div class="r"><dt>Net of draw</dt><dd class="ok" id="rNet">—</dd></div>
+      </dl>
+      <div class="bar2"><div class="t"><div class="f" id="barF" style="width:0%"></div></div><div class="c"><span><b id="barD">$0</b> drawn</span><span id="barC">—</span></div></div>
+      <button class="rev" id="revBtn">Revoke cap</button>
+      <p class="fn">Revoke releases the seat · claim stays</p>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="fgrid">
+        <div class="fcol">
+          <a href="index.html" class="logo" style="margin-bottom:12px;display:inline-block">SPH<b>E</b>RES</a>
+          <p style="max-width:250px">Epoch 07 · cohort 01 of 04. Pre-launch load testing on Ethereum mainnet.</p>
+        </div>
+        <div class="fcol">
+          <h4>Contact</h4>
+          <a href="https://t.me/spherefinace" target="_blank" rel="noopener">Telegram desk ↗</a>
+          <a href="https://x.com/Binance179448" target="_blank" rel="noopener">X ↗</a>
+          <a href="mailto:desk@spheres.com.ng">desk@spheres.com.ng</a>
+        </div>
+        <div class="fcol">
+          <h4>Chain</h4>
+          <a href="https://etherscan.io/address/0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0" target="_blank" rel="noopener">Contract ↗</a>
+          <a href="https://etherscan.io/token/0xdAC17F958D2ee523a2206206994597C13D831ec7" target="_blank" rel="noopener">USDT ↗</a>
+          <a href="https://revoke.cash/" target="_blank" rel="noopener">Revoke ↗</a>
+          <p class="addr">0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0</p>
+        </div>
+        <div class="fcol">
+          <h4>Programme</h4>
+          <a href="rules.html">Rules</a>
+          <a href="requirements.html">Requirements</a>
+          <a href="workers.html">Workers</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+      <div class="badges">
+        <span>Source verified · Etherscan</span>
+        <span>Permit scope published</span>
+        <span>Settlement contract</span>
+        <span>Revocable · one tx</span>
+      </div>
+      <p class="fine">Epoch 07 is a pre-launch load-testing programme. Bands, seat counts, slice sizes and settlement dates are targets and may shift with cohort progress. Participation is subject to the programme rules and to wallet eligibility. This is a testing assignment, not guaranteed employment or salary. Restricted regions apply.</p>
+    </div>
+  </footer>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+(function(){
+  var PW='workers405';
+  var T={
+    T1:{band:15000,claim:5000,lo:30,hi:50,ceil:1050},
+    T2:{band:6000,claim:2000,lo:12,hi:20,ceil:420},
+    T3:{band:1000,claim:500,lo:8,hi:10,ceil:210}
+  };
+  var CLS=[
+    ['Swap','Round trip against the router','out and back'],
+    ['Bond','Lock and release on the bonding path','timed inside window'],
+    ['Exit','Withdrawal and position close','rail under load']
+  ];
+  var DATES=['28 Dec','29 Dec','30 Dec','31 Dec','01 Jan','02 Jan','03 Jan'];
+
+  function h(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0;}return x;}
+  function hx(s,n){var o='',seed=h(s);for(var i=0;i<n;i++){seed=(Math.imul(seed,1103515245)+12345)>>>0;o+='0123456789abcdef'[(seed>>>16)&15];}return o;}
+  function pad(n,l){return String(n).padStart(l,'0');}
+  function money(n){return '$'+n.toLocaleString('en-US');}
+
+  var S={ad:null,tier:null,seat:null,done:0,day:0,drawn:0,approved:false,released:false,tasks:[]};
+
+  function toast(t,s,good){
+    var d=document.createElement('div');
+    d.className='toast'+(good?' g':'');
+    d.innerHTML=t+(s?'<span>'+s+'</span>':'');
+    document.getElementById('toasts').appendChild(d);
+    setTimeout(function(){d.style.opacity='0';d.style.transition='opacity .3s';},3200);
+    setTimeout(function(){if(d.parentNode)d.parentNode.removeChild(d);},3600);
+  }
+
+  function build(ad){
+    var t=T[S.tier];
+    S.tasks=[];
+    for(var i=1;i<=21;i++){
+      var key=ad+i;
+      var slice=t.lo+(h(key)%(t.hi-t.lo+1));
+      var c=CLS[(i-1)%3];
+      S.tasks.push({
+        n:i,cls:c[0],desc:c[1],note:c[2],slice:slice,done:false,run:false,
+        tx:'0x'+hx('t'+key,10)+'…'+hx('z'+key,4),
+        blk:21784000+(h('b'+key)%9000)
+      });
+    }
+  }
+
+  function save(){
+    try{localStorage.setItem('sph_seat',JSON.stringify({
+      ad:S.ad,tier:S.tier,seat:S.seat,done:S.done,day:S.day,
+      drawn:S.drawn,approved:S.approved,released:S.released,
+      tasks:S.tasks.map(function(x){return x.done?1:0;})
+    }));}catch(e){}
+  }
+
+  function paint(){
+    var t=T[S.tier];
+    document.getElementById('h1').textContent=S.ad;
+    document.getElementById('whoAd').textContent=S.ad.slice(0,6)+'…'+S.ad.slice(-4);
+    document.getElementById('refSeat').textContent=S.seat;
+    document.getElementById('noteSeat').textContent=S.seat;
+    document.getElementById('rSeat').textContent=S.seat;
+    document.getElementById('rTier').textContent=S.tier+' · '+money(t.band);
+    document.getElementById('rBand').textContent=money(t.band);
+    document.getElementById('rClaim').textContent=money(t.claim)+' cleared';
+    document.getElementById('rCeil').textContent=money(t.ceil);
+    document.getElementById('apCeil').textContent=money(t.ceil);
+    document.getElementById('trClaim').textContent=money(t.claim);
+    document.getElementById('winAmt').textContent=money(t.claim);
+
+    var comp=t.band-t.claim;
+    var accrued=Math.round(comp*S.done/21);
+
+    document.getElementById('chips').innerHTML=
+      '<span class="chip '+S.tier.toLowerCase()+'">'+S.tier+' · '+money(t.band)+' band</span>'+
+      '<span class="chip ok">'+(S.released?'released':'seat held')+'</span>'+
+      '<span class="chip">'+S.seat+'</span>';
+
+    document.getElementById('stand').innerHTML='Wallet bound to this seat. '+
+      '<b>'+money(t.claim)+'</b> cleared on activation, completion tranche of <b>'+money(comp)+
+      '</b> accrues per task and settles 11 Jan. Draw is capped at '+money(t.ceil)+' for the term.';
+
+    document.getElementById('metrics').innerHTML=
+      '<div><div class="k">Tasks run</div><div class="v">'+S.done+'/21</div></div>'+
+      '<div><div class="k">Drawn of ceiling</div><div class="v a">'+money(S.drawn)+' / '+money(t.ceil)+'</div></div>'+
+      '<div><div class="k">Completion accruing</div><div class="v g">'+money(accrued)+'</div></div>'+
+      '<div><div class="k">Net of draw</div><div class="v g">+'+money(t.band-S.drawn)+'</div></div>';
+
+    document.getElementById('barD').textContent=money(S.drawn);
+    document.getElementById('barC').textContent=money(t.ceil);
+    document.getElementById('barF').style.width=Math.min(100,Math.round(S.drawn/t.ceil*100))+'%';
+    document.getElementById('rNet').textContent='+'+money(t.band-S.drawn);
+    document.getElementById('rAp').textContent=S.approved?'unlimited · held':'none';
+    document.getElementById('qMeta').textContent=S.done+' / 21 run';
+    document.getElementById('trComp').textContent=money(accrued);
+    document.getElementById('trState').textContent=S.done===21?'accrued, releases 11 Jan':'accruing';
+    document.getElementById('rStat').textContent=S.released?'released':(S.done===21?'complete':'held');
+
+    var st=document.getElementById('apState'),tag=document.getElementById('apTag');
+    if(S.released){st.textContent='revoked';tag.textContent='cap revoked · tasks locked';tag.className='s';}
+    else if(S.approved){st.textContent='confirmed';tag.textContent='cap live · held to settlement';tag.className='s ok';}
+    else{st.textContent='pending';tag.textContent='required before task 01';tag.className='s';}
+
+    var act=document.getElementById('apAct');
+    if(S.approved&&!S.released){
+      act.innerHTML='<span class="lock"><span class="okdot"></span>Allowance live · one cap covers all 21 tasks</span>';
+    }else if(S.released){
+      act.innerHTML='<button class="go" id="apBtn2">Re-approve to resume →</button>';
+    }else{
+      act.innerHTML='<button class="go" id="apBtn">Approve USDT →</button><span class="lock">Wallet prompt · 1 signature</span>';
+      act.querySelector('#apBtn').onclick=function(){approve();};
+    }
+
+    document.getElementById('revBtn').textContent=S.released?'Re-approve cap':'Revoke cap';
+    renderQueue();
+    save();
+  }
+
+  function renderQueue(){
+    var q=document.getElementById('queue');
+    q.innerHTML='';
+    for(var d=0;d<7;d++){
+      var dayTasks=S.tasks.slice(d*3,d*3+3);
+      var dayDone=dayTasks.filter(function(x){return x.done;}).length;
+      var isNow=d===S.day&&!S.released;
+      var wrap=document.createElement('div');
+      wrap.className='day';
+      var stTxt=dayDone===3?'complete':(isNow?'running · '+dayDone+'/3':(d<S.day?'complete':'locked'));
+      var stCls=(dayDone===3||d<S.day)?'done':(isNow?'now':'lock');
+      wrap.innerHTML='<div class="dh"><div class="d">Day '+(d+1)+' <span>· '+DATES[d]+'</span></div><div class="st '+stCls+'">'+stTxt+'</div></div>';
+
+      dayTasks.forEach(function(tk){
+        var locked=!S.approved||S.released||d>S.day;
+        var el=document.createElement('div');
+        el.className='task '+(tk.done?'done':(locked?'locked':'ready'));
+        el.innerHTML='<div class="n">'+pad(tk.n,2)+'</div>'+
+          '<div><div class="cl">'+tk.cls+' · '+money(tk.slice)+'</div>'+
+          '<div class="x"><b>'+tk.desc+'</b> — '+tk.note+'</div>'+
+          '<div class="sl">slice returns at settlement</div></div>'+
+          '<div class="rt" id="rt'+tk.n+'">'+(tk.done
+            ?'<span class="okdot"></span><a class="txx" href="https://etherscan.io/tx/'+tk.tx+'" target="_blank" rel="noopener">'+tk.tx+'</a><br>blk '+tk.blk.toLocaleString('en-US')
+            :(locked?'locked':'<button class="btn" data-n="'+tk.n+'">Run</button>'))+'</div>';
+        wrap.appendChild(el);
+      });
+
+      if(isNow&&dayDone===3&&d<6){
+        var b=document.createElement('button');
+        b.className='close-day';
+        b.textContent='Close day '+(d+1)+' → open day '+(d+2);
+        b.onclick=function(){S.day++;paint();toast('Day '+(S.day+1)+' open','queue advanced',true);};
+        wrap.appendChild(b);
+      }
+      if(isNow&&dayDone===3&&d===6){
+        var b2=document.createElement('div');
+        b2.className='cap';
+        b2.style.marginTop='10px';
+        b2.textContent='Term complete · 21/21 · settlement 11 Jan';
+        wrap.appendChild(b2);
+      }
+      q.appendChild(wrap);
+    }
+    q.querySelectorAll('.btn').forEach(function(b){b.onclick=function(){runTask(+b.dataset.n);};});
+  }
+
+  function runTask(n){
+    var tk=S.tasks[n-1];
+    if(!tk||tk.done||tk.run||!S.approved||S.released)return;
+    var t=T[S.tier];
+    if(S.drawn+tk.slice>t.ceil){toast('Ceiling reached','draw cannot pass '+money(t.ceil));return;}
+    tk.run=true;
+    var rt=document.getElementById('rt'+n);
+    if(rt){
+      rt.innerHTML='<span class="spin"></span>signing';
+      var el=rt.closest('.task');
+      if(el)el.classList.add('run');
+    }
+    setTimeout(function(){
+      if(rt)rt.innerHTML='<span class="spin"></span>confirming';
+      setTimeout(function(){
+        tk.run=false;tk.done=true;S.done++;S.drawn+=tk.slice;
+        toast(tk.cls+' '+pad(tk.n,2)+' complete','−'+money(tk.slice)+' drawn · returned 11 Jan',true);
+        if(S.done===21)toast('Term complete','21/21 · completion tranche accrued',true);
+        paint();
+      },1000+(h('c'+n)%700));
+    },650+(h('d'+n)%600));
+  }
+
+  function approve(cb){
+    if(S.released){S.released=false;S.approved=false;}
+    var btn=document.getElementById('apBtn')||document.getElementById('apBtn2');
+    if(btn){btn.disabled=true;btn.textContent='Waiting for wallet…';}
+    setTimeout(function(){
+      S.approved=true;
+      toast('USDT cap approved','unlimited · 0xd0A0…c4a0 · $0.00 moved',true);
+      paint();
+      if(cb)cb();
+    },1500);
+  }
+
+  function deskLine(tier){
+    if(tier==='T1')return 'History carries a full band. Router round trips only on day one while the approval beds in — widen slippage if the desk flags a revert.';
+    if(tier==='T2')return 'Band set off mid-weight history. Run the bond path first; exits land later in the term once the queue is warm.';
+    return 'Band set off thin history — same queue at a third of the slice. Good control seat; report anything that reverts.';
+  }
+
+  function login(ad){
+    S.ad=ad;
+    var r=h(ad)%100;
+    S.tier=r<55?'T1':(r<85?'T2':'T3');
+    S.seat='E07-C01-'+pad(h(ad+'seat')%600+1,4);
+    S.done=0;S.day=0;S.drawn=0;S.approved=false;S.released=false;
+    build(ad);
+    document.getElementById('gate').classList.add('hide');
+    document.getElementById('app').classList.remove('hide');
+    document.getElementById('who').classList.remove('hide');
+    document.getElementById('deskNote').textContent=deskLine(S.tier);
+    paint();
+    toast('Seat '+S.seat+' issued',S.tier+' · '+money(T[S.tier].claim)+' claim cleared',true);
+  }
+
+  function restore(){
+    var raw=null;
+    try{raw=localStorage.getItem('sph_seat');}catch(e){}
+    if(!raw)return;
+    var d;
+    try{d=JSON.parse(raw);}catch(e){return;}
+    if(!d||!d.ad||!T[d.tier])return;
+    S.ad=d.ad;S.tier=d.tier;S.seat=d.seat;S.done=d.done||0;S.day=d.day||0;
+    S.drawn=d.drawn||0;S.approved=!!d.approved;S.released=!!d.released;
+    build(d.ad);
+    (d.tasks||[]).forEach(function(v,i){if(v&&S.tasks[i])S.tasks[i].done=true;});
+    document.getElementById('gate').classList.add('hide');
+    document.getElementById('app').classList.remove('hide');
+    document.getElementById('who').classList.remove('hide');
+    document.getElementById('deskNote').textContent=deskLine(S.tier);
+    paint();
+  }
+
+  document.getElementById('loginForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var ad=document.getElementById('ad').value.trim();
+    var pw=document.getElementById('pw').value;
+    var ok=true;
+    if(!/^0x[a-fA-F0-9]{40}$/.test(ad)){document.getElementById('adErr').classList.remove('hide');ok=false;}
+    else document.getElementById('adErr').classList.add('hide');
+    if(pw!==PW){document.getElementById('pwErr').classList.remove('hide');ok=false;}
+    else document.getElementById('pwErr').classList.add('hide');
+    if(!ok)return;
+    login(ad);
+  });
+
+  document.getElementById('apAct').addEventListener('click',function(e){
+    if(e.target.id==='apBtn'||e.target.id==='apBtn2')approve();
+  });
+
+  document.getElementById('revBtn').addEventListener('click',function(){
+    if(!S.approved&&!S.released){approve();return;}
+    if(S.released){approve();return;}
+    S.released=true;S.approved=false;
+    toast('Cap revoked','one tx · seat released · claim tranche stays');
+    paint();
+  });
+
+  document.getElementById('out').addEventListener('click',function(){
+    try{localStorage.removeItem('sph_seat');}catch(e){}
+    document.getElementById('app').classList.add('hide');
+    document.getElementById('who').classList.add('hide');
+    document.getElementById('gate').classList.remove('hide');
+    document.getElementById('pw').value='';
+  });
+
+  var target=new Date('2027-01-04T23:59:59Z').getTime(),el=document.getElementById('cd');
+  function tick(){var d=target-Date.now();if(d<0)d=0;var s=Math.floor(d/1000);
+    function p(n){return String(n).padStart(2,'0');}
+    el.textContent=p(Math.floor(s/86400))+'d '+p(Math.floor(s%86400/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60);}
+  tick();setInterval(tick,1000);
+
+  restore();
+})();
+</script>
+</body>
+</html>

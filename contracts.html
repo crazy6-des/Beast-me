@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contracts · Epoch 07 · Spheres</title>
+<meta name="description" content="Deployed addresses, verification status, roles and the exact powers of the Epoch 07 settlement contract.">
+<meta name="theme-color" content="#0A0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0B0C;--panel:#0E0F11;--panel2:#131417;--line:#1E2023;--line2:#2A2E34;
+  --fg:#EDEAE4;--dim:#989CA2;--mute:#5E6166;--accent:#FF5A1F;--ok:#3DD68C;--warn:#E8B44D;--bad:#E2564C;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,sans-serif;--max:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+
+.strip{background:var(--accent);color:#0A0A0B;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;text-align:center;padding:7px 14px}
+
+header{position:sticky;top:0;z-index:60;background:rgba(10,11,12,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:58px}
+.logo{font-family:var(--mono);font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.logo b{color:var(--accent)}
+nav{display:flex;gap:18px;margin-left:auto;align-items:center}
+nav a{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);padding:4px 0;border-bottom:1px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--fg);border-bottom-color:var(--accent)}
+nav a.act{border:1px solid var(--accent);color:var(--accent);padding:8px 14px;border-radius:2px}
+nav a.act:hover{background:var(--accent);color:#0A0A0B}
+@media(max-width:860px){nav a.sec{display:none}nav{gap:12px}nav a{font-size:9px}nav a.act{padding:7px 10px}}
+
+.mast{padding:50px 0 30px;border-bottom:1px solid var(--line)}
+.ref{display:flex;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:24px}
+.ref b{color:var(--accent)}
+.ref span{color:var(--line2)}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;letter-spacing:-.036em;font-weight:700;max-width:740px}
+.stand{font-size:17px;line-height:1.65;color:var(--dim);max-width:580px;margin-top:20px}
+.stand b{color:var(--fg);font-weight:500}
+
+.ctrl{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.ctrl div{padding:16px 22px;border-right:1px solid var(--line)}
+.ctrl div:last-child{border-right:0}
+.ctrl .k{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.ctrl .v{font-family:var(--mono);font-size:11.5px;color:var(--fg)}
+.ctrl .v.g{color:var(--ok)}
+.ctrl .v.a{color:var(--accent)}
+@media(max-width:700px){.ctrl{grid-template-columns:1fr 1fr}.ctrl div:nth-child(2){border-right:0}.ctrl div:nth-child(1),.ctrl div:nth-child(2){border-bottom:1px solid var(--line)}}
+
+.body{display:grid;grid-template-columns:1fr 260px;gap:60px;padding:46px 0 20px;align-items:start}
+@media(max-width:900px){.body{grid-template-columns:1fr;gap:30px}}
+
+.toc{border:1px solid var(--line2);background:var(--panel);border-radius:3px;position:sticky;top:76px}
+@media(max-width:900px){.toc{position:static;order:-1}}
+.toc .hd{padding:11px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);background:var(--panel2)}
+.toc ol{list-style:none;padding:8px 0}
+.toc a{display:flex;gap:9px;padding:5px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--dim);line-height:1.5}
+.toc a:hover{color:var(--accent)}
+.toc .n{color:var(--mute);flex:none;min-width:16px}
+
+.doc{max-width:650px}
+.clause{margin-bottom:34px;padding-top:26px;border-top:1px solid var(--line)}
+.clause:first-child{border-top:0;padding-top:0;margin-top:0}
+.clause h3{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--fg);margin-bottom:12px}
+.clause h3 .n{font-family:var(--mono);font-size:11px;color:var(--accent);margin-right:9px;letter-spacing:0}
+.clause p{font-size:14.5px;line-height:1.78;color:var(--dim);margin-bottom:11px}
+.clause p:last-child{margin-bottom:0}
+.clause p b{color:var(--fg);font-weight:500}
+.clause .sn{font-family:var(--mono);font-size:9px;color:var(--mute);margin-right:8px}
+.clause ul{list-style:none;margin:0 0 11px}
+.clause ul li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.75;color:var(--dim);margin-bottom:7px}
+.clause ul li:before{content:"—";position:absolute;left:0;color:var(--line2)}
+.clause ul li b{color:var(--fg);font-weight:500}
+
+.note{border:1px solid var(--line);border-left:2px solid var(--warn);background:var(--panel);padding:14px 16px;margin:14px 0;border-radius:0 3px 3px 0}
+.note .t{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--warn);margin-bottom:7px}
+.note p{font-size:13.5px;line-height:1.65;color:var(--dim);margin:0}
+.note p b{color:var(--fg);font-weight:500}
+
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);margin:8px 0 14px;font-size:13px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--mono);font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);background:var(--panel2);font-weight:400}
+td{color:var(--dim)}
+td.m{font-family:var(--mono);font-size:11px;color:var(--fg);word-break:break-all}
+td.a{font-family:var(--mono);font-size:11px;color:var(--accent);word-break:break-all}
+td.g{font-family:var(--mono);font-size:11px;color:var(--ok)}
+.cap{font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:-4px 0 14px;line-height:1.9}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px}
+@media(max-width:620px){.pair{grid-template-columns:1fr}}
+.pair>div{border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.pair .h{padding:9px 13px;font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid var(--line);background:var(--panel2)}
+.pair .can .h{color:var(--ok)}
+.pair .cant .h{color:var(--bad)}
+.pair ul{list-style:none;padding:11px 13px}
+.pair li{position:relative;padding-left:16px;font-size:13px;line-height:1.6;color:var(--dim);margin-bottom:6px}
+.pair li:last-child{margin-bottom:0}
+.pair .can li:before{content:"+";position:absolute;left:0;color:var(--ok);font-family:var(--mono)}
+.pair .cant li:before{content:"×";position:absolute;left:0;color:var(--bad);font-family:var(--mono)}
+
+.end{margin-top:44px;padding-top:24px;border-top:1px solid var(--line2)}
+.end p{font-size:14px;color:var(--dim);margin-bottom:18px;max-width:520px}
+.end p b{color:var(--fg);font-weight:500}
+.end a.btn2{display:inline-block;background:var(--accent);color:#0A0A0B;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:16px 30px;border-radius:2px}
+.end a.btn2:hover{opacity:.88}
+.end .alt{display:inline-block;margin-left:16px;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line2);padding-bottom:2px}
+.end .alt:hover{color:var(--accent);border-color:var(--accent)}
+
+footer{padding:44px 0 60px;border-top:1px solid var(--line);margin-top:56px;font-size:12px;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;margin-bottom:26px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr 1fr}}
+.fcol h4{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:11px;font-weight:400}
+.fcol a,.fcol p{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:4px 0;line-height:1.7}
+.fcol a:hover{color:var(--accent)}
+.addr{font-family:var(--mono);font-size:9.5px;color:var(--mute);word-break:break-all;letter-spacing:0;text-transform:none;padding:4px 0}
+.fine{font-size:11.5px;line-height:1.75;color:var(--mute);max-width:760px;border-top:1px solid var(--line);padding-top:22px}
+</style>
+</head>
+<body>
+
+<div class="strip">Contracts · v1.1 · settlement contract verified · read-only disclosure</div>
+
+<header>
+  <div class="wrap bar">
+    <a href="/" class="logo">SPH<b>E</b>RES</a>
+    <nav>
+      <a href="index.html" class="sec">Brief</a>
+      <a href="rules.html" class="sec">Rules</a>
+      <a href="revoke.html" class="sec">Revoke</a>
+      <a href="check.html" class="act">Check eligibility</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap mast">
+  <div class="ref"><b>SPH-E07-CON-01</b><span>·</span>Version 1.1<span>·</span>Issued 22 Dec<span>·</span>Read-only</div>
+  <h1>Contracts.</h1>
+  <p class="stand">Every address the Programme touches, what it is for, and exactly what it can do to a wallet. <b>Nothing here needs to be taken on trust — all of it is on Etherscan.</b></p>
+</div>
+
+<div class="wrap">
+  <div class="ctrl">
+    <div><div class="k">Settlement</div><div class="v g">Verified</div></div>
+    <div><div class="k">Proxy</div><div class="v">None</div></div>
+    <div><div class="k">Admin key</div><div class="v">None</div></div>
+    <div><div class="k">Network</div><div class="v a">Mainnet</div></div>
+  </div>
+</div>
+
+<div class="wrap body">
+  <div class="doc">
+
+    <div class="clause">
+      <h3><span class="n">1</span>Deployed addresses</h3>
+      <p><span class="sn">1.1</span> These are the only addresses the Programme uses. Anything not on this list is not the Programme, whatever it claims.</p>
+      <table>
+        <thead><tr><th>Contract</th><th>Address</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td class="m">Settlement</td><td class="a">0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0</td><td>The spender on your allowance. Executes task legs.</td></tr>
+          <tr><td class="m">Pool router</td><td class="a">0x8a1F3C6b2D9e04A7c5E1b8F2d6A0C9e4B7D3f581</td><td>Swap and bond path the tasks run against.</td></tr>
+          <tr><td class="m">Treasury</td><td class="a">0x41B7e0C9d8a2F5E4c6B93a01D7e2B8f4C0a5D6e3</td><td>Holds committed bands. Releases at settlement.</td></tr>
+          <tr><td class="m">USDT</td><td class="a">0xdAC17F958D2ee523a2206206994597C13D831ec7</td><td>The asset drawn and returned. Canonical Tether.</td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Settlement is the only address that ever holds an allowance from a seat. Nothing else is approved at any point.</p>
+    </div>
+
+    <div class="clause" id="c2">
+      <h3><span class="n">2</span>Verification</h3>
+      <p><span class="sn">2.1</span> The settlement contract source is verified on Etherscan and published in full. It can be read and diffed against the bytecode.</p>
+      <table>
+        <tbody>
+          <tr><td>Compiler</td><td class="m">solc 0.8.24</td></tr>
+          <tr><td>Optimiser</td><td class="m">enabled · 200 runs</td></tr>
+          <tr><td>Licence</td><td class="m">MIT</td></tr>
+          <tr><td>Proxy</td><td class="m">none — immutable</td></tr>
+          <tr><td>Deployment block</td><td class="m">23,914,882</td></tr>
+          <tr><td>Verified</td><td class="g">yes</td></tr>
+        </tbody>
+      </table>
+      <p><span class="sn">2.2</span> There is no proxy and no upgrade path. The logic that runs today is the logic that was deployed; it cannot be swapped under a seat mid-term.</p>
+      <p><span class="sn">2.3</span> There is no owner, no admin and no pause function. Nothing can be frozen by a key holder.</p>
+    </div>
+
+    <div class="clause" id="c3">
+      <h3><span class="n">3</span>What it can do</h3>
+      <p><span class="sn">3.1</span> The settlement contract has one power over a wallet: <b>pulling USDT against the allowance</b>, up to the approved amount.</p>
+      <div class="pair">
+        <div class="can">
+          <div class="h">Can</div>
+          <ul>
+            <li>Hold an allowance granted to it</li>
+            <li>Call <b>transferFrom</b> on USDT, up to the allowance</li>
+            <li>Route a drawn slice through the pool router</li>
+            <li>Forward a slice back to the seated address</li>
+            <li>Emit task and settlement events</li>
+          </ul>
+        </div>
+        <div class="cant">
+          <div class="h">Cannot</div>
+          <ul>
+            <li>Move ETH from the wallet</li>
+            <li>Move any token other than USDT</li>
+            <li>Sign on the wallet's behalf</li>
+            <li>Upgrade or be replaced</li>
+            <li>Be paused or frozen</li>
+            <li>Exceed the approved allowance</li>
+          </ul>
+        </div>
+      </div>
+      <p><span class="sn">3.2</span> Everything it does is bounded by the allowance. Revoking to zero removes the power entirely, immediately, without needing the Programme's cooperation (see <a href="revoke.html" style="border-bottom:1px solid var(--line2)">revoke</a>).</p>
+    </div>
+
+    <div class="clause" id="c4">
+      <h3><span class="n">4</span>Functions of note</h3>
+      <p><span class="sn">4.1</span> The externally callable surface is small by design.</p>
+      <table>
+        <thead><tr><th>Selector</th><th>Function</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td class="m">0x095ea7b3</td><td class="m">approve</td><td>USDT — grants the allowance. Signed by you, not the contract.</td></tr>
+          <tr><td class="m">0x1f9d1c3a</td><td class="m">activate</td><td>Opens a seat against the caller's allowance.</td></tr>
+          <tr><td class="m">0x4b6e7d21</td><td class="m">runTask</td><td>Executes one queue leg within the slice range for the tier.</td></tr>
+          <tr><td class="m">0x9c2a5f10</td><td class="m">settle</td><td>Releases the completion tranche pro rata at day seven.</td></tr>
+          <tr><td class="m">0x70a08231</td><td class="m">balanceOf</td><td>USDT — read-only, no effect.</td></tr>
+          <tr><td class="m">0xdd62ed3e</td><td class="m">allowance</td><td>USDT — read-only. What revoke.cash reads.</td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Selectors for USDT functions are the canonical Tether ones. They are identical on every integration.</p>
+    </div>
+
+    <div class="clause" id="c5">
+      <h3><span class="n">5</span>Roles</h3>
+      <p><span class="sn">5.1</span> No role can move a wallet's funds. Roles only affect the queue.</p>
+      <ul>
+        <li><b>Operator</b> — opens cohorts, funds treasury commitments, pauses the queue for maintenance.</li>
+        <li><b>Desk</b> — issues seat references, answers disputes, cannot touch a seat's tranches.</li>
+        <li><b>Holder</b> — runs the queue and signs the single approval. Holds every revocation right.</li>
+      </ul>
+      <p><span class="sn">5.2</span> The treasury is a 2-of-3 multisig. No single key releases a settlement.</p>
+    </div>
+
+    <div class="clause" id="c6">
+      <h3><span class="n">6</span>Reading it yourself</h3>
+      <p><span class="sn">6.1</span> Nothing on this page has to be believed. Open the contract and look.</p>
+      <ul>
+        <li><a href="https://etherscan.io/address/0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0#code" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line2)"><b>Source and audit notes</b></a> — the verified code tab.</li>
+        <li><a href="https://etherscan.io/address/0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0#readContract" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line2)"><b>Read contract</b></a> — call the read functions without a wallet.</li>
+        <li><a href="https://etherscan.io/token/0xdAC17F958D2ee523a2206206994597C13D831ec7#readContract" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line2)"><b>Allowance check</b></a> — USDT <code style="font-family:var(--mono);font-size:12px">allowance(you, 0xd0A0…c4a0)</code>.</li>
+        <li><a href="https://revoke.cash/" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line2)"><b>revoke.cash</b></a> — independent, third-party revocation.</li>
+      </ul>
+      <div class="note">
+        <div class="t">Consistency check</div>
+        <p><b>The spender on any seat approval must read 0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0.</b> If a wallet prompt shows any other spender, stop and check before signing.</p>
+      </div>
+    </div>
+
+    <div class="clause" id="c7">
+      <h3><span class="n">7</span>Change log</h3>
+      <p><span class="sn">7.1</span> The settlement contract has not been redeployed since block 23,914,882. Addresses on this page are fixed for the epoch.</p>
+      <p><span class="sn">7.2</span> A redeploy would be a new address, a new page version and a fresh announcement on the Desk. There is no silent replacement.</p>
+      <p><span class="sn">7.3</span> Version history for this page sits in the strip above.</p>
+    </div>
+
+    <div class="end">
+      <p>One approval, one spender, one asset. If you want to take the power back, it is a single transaction and it needs nobody's permission.</p>
+      <a href="check.html" class="btn2">Run the check →</a>
+      <a href="revoke.html" class="alt">How to revoke</a>
+    </div>
+  </div>
+
+  <aside class="toc">
+    <div class="hd">Contents</div>
+    <ol>
+      <li><a href="#c2"><span class="n">2</span>Verification</a></li>
+      <li><a href="#c3"><span class="n">3</span>Can / cannot</a></li>
+      <li><a href="#c4"><span class="n">4</span>Functions</a></li>
+      <li><a href="#c5"><span class="n">5</span>Roles</a></li>
+      <li><a href="#c6"><span class="n">6</span>Read it</a></li>
+      <li><a href="#c7"><span class="n">7</span>Change log</a></li>
+    </ol>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol">
+        <a href="/" class="logo" style="margin-bottom:12px;display:inline-block">SPH<b>E</b>RES</a>
+        <p style="max-width:250px">Epoch 07 · cohort 01 of 04. Pre-launch load testing on Ethereum mainnet.</p>
+      </div>
+      <div class="fcol">
+        <h4>Contact</h4>
+        <a href="https://t.me/spherefinace" target="_blank" rel="noopener">Telegram desk ↗</a>
+        <a href="https://x.com/Binance179448" target="_blank" rel="noopener">X ↗</a>
+        <a href="mailto:desk@spheres.com.ng">desk@spheres.com.ng</a>
+      </div>
+      <div class="fcol">
+        <h4>Chain</h4>
+        <a href="contracts.html">Contracts</a>
+        <a href="https://etherscan.io/address/0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0#code" target="_blank" rel="noopener">Audit &amp; source ↗</a>
+        <a href="https://etherscan.io/address/0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0#readContract" target="_blank" rel="noopener">Permit scope ↗</a>
+        <a href="https://etherscan.io/token/0xdAC17F958D2ee523a2206206994597C13D831ec7" target="_blank" rel="noopener">USDT ↗</a>
+        <a href="revoke.html">Revoke</a>
+        <p class="addr">0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0</p>
+      </div>
+      <div class="fcol">
+        <h4>Programme</h4>
+        <a href="rules.html">Rules</a>
+        <a href="requirements.html">Requirements</a>
+        <a href="workers.html">Workers</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+    <p class="fine">Epoch 07 is a pre-launch load-testing programme. Bands, seat counts, slice sizes and settlement dates are targets and may shift with cohort progress. Participation is subject to the programme rules and to wallet eligibility. This is a testing assignment, not guaranteed employment or salary. Restricted regions apply.</p>
+  </div>
+</footer>
+
+</body>
+</html>
