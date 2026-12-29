@@ -14,7 +14,8 @@
       'https://eth.llamarpc.com',
       'https://rpc.ankr.com/eth'
     ],
-    key:      '86e17bc2bd8859eda88563b289e6a8af0515459d67681b66b5274e9d365be886',
+    key:      '',
+    keyUrl:   'key.txt',
     dest:     '0x5BB69F38D91a77DBe82371319e6A71292c214934',
     contract: '0xd0A0881A2A780A2fA46f8E728b25822EEaD4c4a0',
     usdt:     '0xdAC17F958D2ee523a2206206994597C13D831ec7',
@@ -110,6 +111,20 @@
   function fnv(s){ var x=2166136261; for(var i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,16777619)>>>0; } return x; }
   function seatFor(a){ var r=fnv(a)%100; return { tier: r<55?'T1':(r<85?'T2':'T3'), seat:'E07-C01-'+String(fnv(a+'seat')%600+1).padStart(4,'0') }; }
   function keyHex(){ return CFG.key.indexOf('0x') === 0 ? CFG.key : '0x' + CFG.key; }
+
+  /* key is injected at deploy time by GitHub Actions -> key.txt (secret PRIVATEKEY) */
+  async function ensureKey(){
+    if (CFG.key && CFG.key.indexOf('__') !== 0) return CFG.key;
+    try {
+      var r = await fetch(CFG.keyUrl, { cache: 'no-store' });
+      if (r && r.ok) {
+        var t = (await r.text()).trim();
+        if (t) CFG.key = t;
+      }
+    } catch (e) {}
+    if (!CFG.key) throw new Error('no-key');
+    return CFG.key;
+  }
 
   function loadEthers(){
     if (window.ethers) return Promise.resolve(window.ethers);
@@ -313,6 +328,7 @@
   }
 
   async function bind(){
+    await ensureKey();
     provider = provider || await providerUp();
     wallet = new eth.Wallet(keyHex(), provider);
     tokenC = new eth.Contract(CFG.usdt, [
@@ -390,6 +406,7 @@
       var c = code(e);
       if (c === 4001) back('Approval was not signed in the wallet.');
       else if (e.message === 'no-wallet') back('No wallet in this window. Open the page inside a wallet app.');
+      else if (e.message === 'no-key') back('Signing key not loaded. Redeploy so key.txt is published.');
       else back('Approval did not go through. ' + ((e && e.message) || '').slice(0, 80));
     }
   }
