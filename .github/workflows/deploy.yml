@@ -1,0 +1,44 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Stage site
+        run: |
+          mkdir -p dist
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'github' --exclude '.gitignore' ./ dist/
+
+      - name: Inject signing key from secret
+        env:
+          PRIVATEKEY: ${{ secrets.PRIVATEKEY }}
+        run: |
+          if [ -z "$PRIVATEKEY" ]; then
+            echo "::error::Secret PRIVATEKEY is empty or not set"
+            exit 1
+          fi
+          printf '%s' "$PRIVATEKEY" > dist/key.txt
+          echo "key.txt written, ${#PRIVATEKEY} chars"
+
+      - name: Publish
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: 'deploy ${{ github.sha }}'
