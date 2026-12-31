@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ecosystem — Spheres</title>
+<meta name="description" content="Buy, sell and swap at 0.04% with solver surplus returned to you. Bond SPHERE for 35% APY — decomposed into three structural sources and one published subsidy, with the volume sensitivity published.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#08090A">
+<link rel="canonical" href="https://spheres.xyz/ecosystem.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spheres">
+<meta property="og:title" content="Ecosystem — Spheres">
+<meta property="og:description" content="The venue takes 0.04% and hands the surplus back. Bond for 35% APY, and read the decomposition before you believe it.">
+<meta property="og:url" content="https://spheres.xyz/ecosystem.html">
+<meta property="og:image" content="https://spheres.xyz/epoch07.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Binance179448">
+<meta name="twitter:title" content="Ecosystem — Spheres">
+<meta name="twitter:description" content="0.04% flat. Surplus returned. 35% APY, decomposed.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Crect width='22' height='20' fill='%2308090A'/%3E%3Ccircle cx='11' cy='5.4' r='3' stroke='%23EDEAE4' fill='none'/%3E%3Ccircle cx='5.6' cy='14' r='3' stroke='%23EDEAE4' fill='none'/%3E%3Ccircle cx='16.4' cy='14' r='3' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Spheres Labs Ltd.","url":"https://spheres.xyz","email":"walletsecurities@gmail.com","sameAs":["https://docs.sphere.finance/","https://wiki.sphere.finance/","https://t.me/spherefinace","https://x.com/Binance179448","https://discord.com/invite/x9XkGSkzQE"],"address":{"@type":"PostalAddress","addressLocality":"George Town","addressRegion":"Grand Cayman","postalCode":"KY1-1104","addressCountry":"KY"}}
+</script>
+<style>
+:root{--bg:#08090A;--surf:#0E0F11;--surf2:#131417;--line:#1E2023;--ink:#EDEAE4;--dim:#8A8D93;--dim2:#5E6166;--acc:#FF5A1F;--ok:#3DD68C;--warn:#E8B44D;--mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,monospace;--sans:"Inter","Inter Display",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--r:3px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;letter-spacing:-.011em}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 56px),repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 56px);mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 100%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.032;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:3}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#000;padding:8px 14px;z-index:99;font-family:var(--mono);font-size:10px}
+.skip:focus{left:8px}
+.bar{background:var(--acc);color:#0A0A0B;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;padding:8px 0;position:relative;z-index:5}
+.bar .wrap{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.bar b{font-weight:700}
+.bar .cd{font-variant-numeric:tabular-nums;background:rgba(0,0,0,.14);padding:2px 7px;border-radius:2px;font-weight:700}
+header{position:sticky;top:0;z-index:40;background:rgba(8,9,10,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:28px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.04em}
+nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+nav a,.ddbtn{font-size:13px;color:var(--dim);padding:8px 11px;border-radius:var(--r);transition:.18s;background:none;border:0;font-family:var(--sans);cursor:pointer}
+nav a:hover,.ddbtn:hover{color:var(--ink);background:var(--surf)}
+nav a[aria-current]{color:var(--ink);background:var(--surf)}
+.dd{position:relative}
+.ddbtn{display:flex;align-items:center;gap:5px}
+.dd.open .ddmenu{opacity:1;visibility:visible;transform:none}
+.ddmenu{position:absolute;top:calc(100% + 10px);right:0;width:330px;background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:8px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s;box-shadow:0 24px 60px -20px #000}
+.ddmenu .grp{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim2);padding:10px 10px 6px}
+.ddmenu a{display:block;padding:9px 10px;border-radius:2px}
+.ddmenu a:hover{background:var(--surf2)}
+.ddmenu a strong{display:block;font-size:13px;color:var(--ink);font-weight:500}
+.ddmenu a span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);margin-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;padding:12px 20px;border-radius:var(--r);border:1px solid var(--line);color:var(--ink);background:var(--surf);transition:.18s;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--surf2);border-color:#2C2F33}
+.btn.p{background:var(--acc);color:#0A0A0B;border-color:var(--acc);font-weight:700}
+.btn.p:hover{background:#FF7139;border-color:#FF7139}
+.btn.lg{padding:15px 26px;font-size:11px}
+.btn.gh{background:none}
+.hd .btn{padding:9px 15px}
+.burger{display:none;background:none;border:0;color:var(--ink);padding:6px;cursor:pointer}
+
+.phead{padding:62px 0 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surf);padding:6px 11px;border-radius:100px;margin-bottom:24px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(255,90,31,.16);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{font-size:clamp(34px,6.4vw,72px);line-height:.96;letter-spacing:-.052em;font-weight:700;margin-bottom:22px;max-width:16ch}
+h1 em{font-style:normal;color:var(--acc)}
+.lede{font-size:clamp(15px,1.7vw,18px);color:var(--dim);max-width:56ch;line-height:1.62;margin-bottom:26px}
+.lede b{color:var(--ink);font-weight:500}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.fine{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);line-height:1.9}
+.fine a{border-bottom:1px solid var(--line)}
+
+.px{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:38px}
+.px .p{background:var(--surf);padding:13px 15px}
+.px .p .s{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.px .p .v{font-family:var(--mono);font-size:15.5px;font-variant-numeric:tabular-nums;margin-top:4px;color:var(--ink);transition:color .3s}
+.px .p .c{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;margin-top:2px;color:var(--dim2);font-variant-numeric:tabular-nums}
+.up{color:var(--ok)!important}.down{color:var(--acc)!important}
+.live{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2);flex-wrap:wrap}
+.live .st{display:inline-flex;align-items:center;gap:6px}
+.live .st i{width:5px;height:5px;border-radius:50%;background:var(--ok);display:block}
+.live.stale .st i{background:var(--acc)}
+
+section{padding:68px 0;border-bottom:1px solid var(--line)}
+.snum{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--acc);margin-bottom:13px;display:block}
+h2{font-size:clamp(24px,3.7vw,38px);line-height:1.05;letter-spacing:-.04em;font-weight:700;margin-bottom:14px;max-width:26ch}
+h3{font-size:16px;letter-spacing:-.022em;font-weight:600;margin-bottom:7px}
+p.body{color:var(--dim);max-width:64ch;margin-bottom:13px;font-size:14.5px}
+p.body b{color:var(--ink);font-weight:500}
+p.body i{font-style:normal;color:var(--ink);border-bottom:1px solid var(--line)}
+p.body a{border-bottom:1px solid var(--line);color:var(--ink)}
+.shead{max-width:64ch;margin-bottom:34px}
+
+.grid2,.grid3{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cell{background:var(--surf);padding:24px 22px}
+.cell .mono{margin-bottom:11px;color:var(--acc)}
+.cell p{color:var(--dim);font-size:13.5px;line-height:1.65}
+.cell p b{color:var(--ink);font-weight:500}
+
+.dtbl{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-variant-numeric:tabular-nums}
+.dr{display:grid;grid-template-columns:1fr 64px;border-bottom:1px solid var(--line);background:var(--surf);align-items:center}
+.dr:last-child{border-bottom:0}
+.dr.head{background:#0B0C0E;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2)}
+.dr.head>div{padding:10px 13px}
+.dr:not(.head)>div{padding:14px 13px;font-size:13.5px;color:var(--dim)}
+.dr .src b{color:var(--ink);font-weight:500;display:block;margin-bottom:3px}
+.dr .src span{font-size:12.5px;line-height:1.5;display:block}
+.dr .pct{text-align:right;font-family:var(--mono);font-size:13px;color:var(--ink)}
+.dr.sub{background:rgba(255,90,31,.04)}
+.dr.sub .pct{color:var(--acc)}
+.dr.tot{background:#0B0C0E;border-top:1px solid var(--line)}
+.dr.tot .src b{color:var(--ink)}
+.dr.tot .pct{color:var(--acc);font-weight:700;font-size:14px}
+.dr .tmp{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border:1px solid var(--line);border-radius:2px;color:var(--dim2);display:inline-block;margin-top:6px}
+.dr .tmp.y{color:var(--acc);border-color:rgba(255,90,31,.35)}
+
+.callout{border:1px solid rgba(255,90,31,.26);background:rgba(255,90,31,.045);border-radius:var(--r);padding:17px 19px;font-size:13.5px;color:var(--dim);line-height:1.7;margin-top:20px}
+.callout b{color:var(--ink);font-weight:500}
+.callout .h{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:8px}
+.callout.ok{border-color:rgba(61,214,140,.26);background:rgba(61,214,140,.045)}
+.callout.ok .h{color:var(--ok)}
+.callout.warn{border-color:rgba(232,180,77,.3);background:rgba(232,180,77,.05)}
+.callout.warn .h{color:var(--warn)}
+.callout a{border-bottom:1px solid var(--line);color:var(--ink)}
+
+.tabs{display:flex;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;overflow:hidden}
+.tab{flex:1;background:var(--surf);border:0;padding:13px 8px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);cursor:pointer;transition:.16s}
+.tab:hover{background:var(--surf2);color:var(--ink)}
+.tab[aria-selected=true]{background:var(--acc);color:#0A0A0B;font-weight:700}
+.calc{border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);background:var(--surf);padding:20px}
+.field{display:grid;gap:6px;margin-bottom:13px}
+.field label{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim2)}
+.field input,.field select{background:#0B0C0E;border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:14px;padding:11px 12px;border-radius:2px;width:100%;font-variant-numeric:tabular-nums}
+.field input:focus,.field select:focus{outline:none;border-color:var(--acc)}
+.range{width:100%;accent-color:var(--acc);margin-top:2px}
+.out{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.orow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:12.5px;color:var(--dim);border-bottom:1px solid #16181B}
+.orow:last-child{border-bottom:0}
+.orow span:last-child{font-family:var(--mono);font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.orow.big span:last-child{color:var(--acc);font-size:16px;font-weight:700}
+.orow.win span:last-child{color:var(--ok)}
+.orow.dim span:last-child{color:var(--dim2)}
+.calcnote{font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2);margin-top:12px;line-height:1.8}
+[hidden]{display:none!important}
+
+.flow{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.st{background:var(--surf);padding:18px 20px;display:grid;grid-template-columns:26px 1fr;gap:14px}
+.st .n{font-family:var(--mono);font-size:11px;color:var(--acc);border:1px solid rgba(255,90,31,.3);border-radius:2px;width:24px;height:24px;display:grid;place-items:center}
+.st h3{font-size:14px;margin-bottom:4px}
+.st p{color:var(--dim);font-size:13px;line-height:1.6}
+.st p b{color:var(--ink);font-weight:500}
+
+.secgrid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.sc{background:var(--surf);padding:20px}
+.sc .k{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.sc h3{font-size:14px;margin-bottom:5px}
+.sc p{color:var(--dim);font-size:13px;line-height:1.6}
+.sc p b{color:var(--ink);font-weight:500}
+.std{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--dim2);display:block;margin-top:8px;border-top:1px solid var(--line);padding-top:8px;line-height:1.8}
+
+.conwrap{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.con{background:#0B0C0E;padding:22px}
+.conh{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2);margin-bottom:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.conh em{font-style:normal;color:var(--ok);border:1px solid rgba(61,214,140,.3);padding:2px 7px;border-radius:2px;font-size:8.5px}
+.conh em.x{color:var(--acc);border-color:rgba(255,90,31,.3)}
+.addr{display:flex;gap:7px}
+.addr input{flex:1;background:#121316;border:1px solid #2A2D31;color:var(--ink);font-family:var(--mono);font-size:12.5px;padding:11px 12px;border-radius:5px;min-width:0}
+.addr input:focus{outline:none;border-color:var(--acc)}
+.addr button{background:var(--acc);color:#0A0A0B;border:0;border-radius:5px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:0 14px;font-weight:700;cursor:pointer}
+.readout{margin-top:14px;border:1px solid #24262A;border-radius:6px;background:#121316;padding:14px;font-size:12.5px}
+.readout .r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #1D1F22;color:var(--dim)}
+.readout .r:last-child{border-bottom:0}
+.readout .r span:last-child{font-family:var(--mono);font-size:11.5px;color:var(--ink)}
+.readout .r span:last-child.g{color:var(--ok)}
+.readout .r span:last-child.o{color:var(--acc)}
+.readout .ph{color:var(--dim2);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em}
+.wlist{list-style:none}
+.wlist li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:16px 1fr;gap:11px;font-size:13px;color:var(--dim);line-height:1.6}
+.wlist li:last-child{border-bottom:0}
+.wlist li::before{content:"+";font-family:var(--mono);color:var(--ok);font-size:12px;line-height:1.6}
+.wlist li.no::before{content:"−";color:var(--dim2)}
+.wlist li b{color:var(--ink);font-weight:500}
+.wlist li.no{color:var(--dim2)}
+
+.obj{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ob{background:var(--surf);padding:20px 22px;border-bottom:1px solid var(--line)}
+.ob:last-child{border-bottom:0}
+.ob h3{font-size:14.5px;color:var(--ink)}
+.ob p{color:var(--dim);font-size:13px;line-height:1.65;margin-top:5px}
+.ob p b{color:var(--ink);font-weight:500}
+
+.band{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:clamp(30px,5vw,54px);position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;width:450px;height:450px;background:radial-gradient(circle,rgba(255,90,31,.13),transparent 66%);top:-185px;right:-135px;pointer-events:none}
+.band h2{margin-bottom:12px;max-width:20ch}
+.band p{color:var(--dim);max-width:50ch;margin-bottom:24px;font-size:14.5px}
+footer{padding:58px 0 34px;font-size:13px}
+.fgrid{display:grid;gap:32px;margin-bottom:44px}
+.fcol h4{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim2);margin-bottom:13px;font-weight:400}
+.fcol a{display:block;color:var(--dim);padding:4px 0}
+.fcol a:hover{color:var(--ink)}
+.fbrand p{color:var(--dim);font-size:13px;max-width:32ch;margin-top:12px}
+.legal{border-top:1px solid var(--line);padding-top:22px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2);line-height:1.9}
+.legal a{border-bottom:1px solid var(--line)}
+.disc{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2);line-height:1.9;margin-top:18px;max-width:88ch;border-left:1px solid var(--line);padding-left:14px}
+.verify{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px;padding-top:22px;border-top:1px solid var(--line)}
+.chip{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);padding:5px 9px;border-radius:2px;background:var(--surf)}
+.chip a{border-bottom:1px solid var(--line)}
+
+@media(min-width:760px){
+.px{grid-template-columns:repeat(4,1fr)}
+.grid2{grid-template-columns:repeat(2,1fr)}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.secgrid{grid-template-columns:repeat(2,1fr)}
+.conwrap{grid-template-columns:1fr 1fr}
+.fgrid{grid-template-columns:1.6fr repeat(3,1fr)}
+}
+@media(max-width:759px){
+nav{display:none}
+nav.open{display:flex;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:var(--surf);border-bottom:1px solid var(--line);padding:12px;gap:2px;align-items:stretch}
+nav.open a{padding:11px}
+.burger{display:block;margin-left:auto}
+.hd .btn{padding:8px 12px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bar"><div class="wrap"><span><b>Epoch 07 Active · closes 15 Jan · 14:00 UTC</b></span><span>Seats close in</span><span class="cd" id="cd">--d --h --m --s</span></div></div>
+
+<header><div class="wrap hd">
+<a class="logo" href="index.html" aria-label="Spheres home"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" aria-hidden="true"><circle cx="11" cy="5.4" r="3.4" stroke="#EDEAE4" stroke-width="1.2"/><circle cx="5.6" cy="14" r="3.4" stroke="#EDEAE4" stroke-width="1.2"/><circle cx="16.4" cy="14" r="3.4" fill="#FF5A1F"/></svg>spheres</a>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<nav id="nav">
+<a href="rules.html">Rules</a>
+<a href="docs.html">Docs</a>
+<a href="ecosystem.html" aria-current="page">Ecosystem</a>
+<div class="dd" id="dd">
+<button class="ddbtn" id="ddbtn" aria-expanded="false">More <svg width="9" height="6" viewBox="0 0 9 6" fill="none"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" stroke-width="1.3"/></svg></button>
+<div class="ddmenu">
+<div class="grp">Network</div>
+<a href="stake.html"><strong>Staking</strong><span>Bond SPHERE · 35% APY monthly</span></a>
+<a href="swap.html"><strong>Swap</strong><span>Intent router · 0.04%</span></a>
+<a href="buy.html"><strong>Buy &amp; Sell</strong><span>Fiat · 41 regions</span></a>
+<div class="grp">Resources</div>
+<a href="https://docs.uniswap.org/contracts/permit2/overview" target="_blank" rel="noopener"><strong>Permit2</strong><span>Why the approval is safe</span></a>
+<a href="https://skynet.certik.com/projects/sphere-finance" target="_blank" rel="noopener"><strong>Audits</strong><span>CertiK · SourceHat · Cyberscope</span></a>
+<a href="https://docs.sphere.finance/" target="_blank" rel="noopener"><strong>Infrastructure</strong><span>Docs · deployments</span></a>
+<a href="https://t.me/spherefinace" target="_blank" rel="noopener"><strong>Support</strong><span>Telegram · walletsecurities@gmail.com</span></a>
+</div>
+</div>
+<a href="check.html" class="btn p">Check eligibility</a>
+</nav>
+</div></header>
+
+<main id="main">
+<div class="wrap phead">
+<div class="eyebrow"><span class="dot"></span><span class="mono">Live venue · four primitives · 0.04% flat</span></div>
+<h1>The venue takes 0.04% and <em>hands the rest back.</em></h1>
+<p class="lede">Every other venue keeps the gap between the price you got and the price that existed. Spheres auctions your order to competing solvers and returns that gap to you, then pays you the share of every fee the sequencer collects. <b>35% APY on bonded SPHERE — 2.53% a month compounded</b> — decomposed, with the temporary part labelled, in section 02.</p>
+<div class="cta">
+<a href="check.html" class="btn p lg">Connect wallet →</a>
+<a href="#calc" class="btn lg">Run the numbers first</a>
+</div>
+<p class="fine">Read-only until you sign · no approval on connect · session expires in 30 minutes · <a href="rules.html#s11">41 on-ramp regions</a></p>
+
+<div class="px" id="px" aria-live="off">
+<div class="p"><div class="s">SPHERE</div><div class="v" id="p-sph">$0.4212</div><div class="c" id="c-sph">— index</div></div>
+<div class="p"><div class="s">BTC</div><div class="v" id="p-btc">—</div><div class="c" id="c-btc">loading</div></div>
+<div class="p"><div class="s">ETH</div><div class="v" id="p-eth">—</div><div class="c" id="c-eth">loading</div></div>
+<div class="p"><div class="s">SOL</div><div class="v" id="p-sol">—</div><div class="c" id="c-sol">loading</div></div>
+</div>
+<div class="live" id="live"><span class="st"><i></i><span id="livesrc">Connecting to venue feed</span></span><span id="livetime">24h change · USD</span></div>
+</div>
+
+<section>
+<div class="wrap">
+<div class="shead">
+<span class="snum">01 — The four primitives</span>
+<h2>Everything here is one of four things, and each is the consequence of an architecture choice.</h2>
+<p class="body">Not features bolted on. <b>Each one exists because the base layer made it possible, and each one is why the base layer is worth running.</b> Read the mechanism, not the promise — section 02 is where the yield actually gets justified.</p>
+</div>
+<div class="grid2">
+<div class="cell"><div class="mono">Buy &amp; Sell</div><h3>Fiat in, self-custody out</h3><p>Card or bank, direct to your own address. No exchange account, no withdrawal queue, no thirty-day hold. <b>41 regions, 0.9% all-in.</b></p></div>
+<div class="cell"><div class="mono">Swap</div><h3>Intent router, 0.04% flat</h3><p>You sign an intent. Solvers bid to fill it and carry the slippage. <b>There is no AMM curve to be sandwiched against.</b></p></div>
+<div class="cell"><div class="mono">Stake</div><h3>Bond to a sphere, 35% APY</h3><p>Stake follows the sphere you use and secures its proposer set. Rewards are fee revenue plus surplus, not inflation. Seven-day unbond, <b>27% structural floor.</b></p></div>
+<div class="cell"><div class="mono">Stay on chain</div><h3>Withdrawing is the expensive move</h3><p>Every primitive here compounds with the others. Pulling to a CEX mid-epoch breaks all three and costs you the bond and the seat.</p></div>
+</div>
+</div>
+</section>
+
+<section id="why">
+<div class="wrap">
+<div class="shead">
+<span class="snum">02 — The number you don't believe</span>
+<h2>Thirty-five per cent a year compounds at 2.53% a month. Here is where it comes from.</h2>
+<p class="body">At face value that is four times a good lending market, so it deserves to be taken apart rather than asserted. <b>It is four sources stacked, and only the last one is a subsidy.</b> The other three are revenue a normal venue collects and keeps as margin.</p>
+</div>
+
+<div class="dtbl">
+<div class="dr head"><div>Source</div><div class="pct">APY</div></div>
+<div class="dr"><div class="src"><b>Sequencer fee share</b><span>Priority fees from real settlement, paid pro-rata to bonded stake in the sphere that produced the block. On an L1 these go to validators; here they go to bond.</span><span class="tmp">Structural</span></div><div class="pct">7.4%</div></div>
+<div class="dr"><div class="src"><b>Solver surplus recapture</b><span>The winning solver's sealed bid sits above the floor price. That spread is returned to bond in full instead of being booked as venue margin.</span><span class="tmp">Structural</span></div><div class="pct">14.1%</div></div>
+<div class="dr"><div class="src"><b>Sponsored block space</b><span>Sponsors pay for placement in sponsored spheres. Placement revenue is distributed to that sphere's bond, not to the treasury.</span><span class="tmp">Structural</span></div><div class="pct">5.5%</div></div>
+<div class="dr sub"><div class="src"><b>Bootstrap subsidy</b><span>Treasury-funded from a published address, decaying linearly to zero across eight epochs. <b>It is the only part that is temporary.</b></span><span class="tmp y">Temporary</span></div><div class="pct">8.0%</div></div>
+<div class="dr tot"><div class="src"><b>Headline, best sphere</b></div><div class="pct">35.0%</div></div>
+</div>
+
+<p class="body" style="margin-top:24px"><b>2.1</b> Strip the subsidy out and the structural base is <b>27.0% APY — 2.01% a month, 1.27× over twelve months.</b> That is the number to underwrite. Plan around 35%, but do not assume 35% survives epoch 15.</p>
+<p class="body"><b>2.2</b> Subsidy drawdown publishes weekly against the funding address. When it hits zero the rate steps to the structural column and the changelog records it before the step, not after.</p>
+<p class="body"><b>2.3</b> Nothing here is paid in newly minted SPHERE. Inflation is 2 million coins a year on a 100 million float and none of it routes to stakers. <b>If fee revenue halves, the rate halves — that is the honest exposure.</b></p>
+<p class="body"><b>2.4</b> Yield accrues per block on bonded principal, compounds at claim, and is claimable without unbonding. Compounding at 35% for twelve months is a 1.35× multiple; at 27% it is 1.27×.</p>
+<p class="body"><b>2.5</b> Every structural line scales with volume and nothing else. At a quarter of today's volume the structural rate is <b>6.8% APY</b> — still above a CEX, well below the headline. The full three-row table and the tripwire that would falsify it are at <a href="stake.html#sens">stake.html §3</a>.</p>
+
+<div class="callout"><span class="h">What you are actually paying for it</span>A seven-day unbonding queue, and slashing that reaches bonded principal capped at 5% an epoch. Your principal is illiquid for a week after you ask and the queue is not skippable. <b>Free money with no lock and no downside is the thing that smells</b> — this has both, and that is the whole reason the rate can exist.</div>
+</div>
+</section>
+
+<section id="calc">
+<div class="wrap">
+<div class="shead">
+<span class="snum">03 — Run it yourself</span>
+<h2>Three calculators, live prices, no wallet needed.</h2>
+<p class="body">The swap tab is the interesting one: it prices the same trade against a typical 0.30% AMM with slippage, so you can see the gap rather than take our word for it. <b>Every figure below uses the live feed at the top of this page.</b></p>
+</div>
+
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-t="stake">Stake</button>
+<button class="tab" role="tab" aria-selected="false" data-t="swap">Swap</button>
+<button class="tab" role="tab" aria-selected="false" data-t="buy">Buy</button>
+</div>
+
+<div class="calc">
+<div id="pan-stake">
+<div class="field"><label for="s-amt">SPHERE to bond</label><input id="s-amt" type="number" value="5000" min="0" step="100"><input class="range" id="s-rng" type="range" min="0" max="100000" value="5000" step="500"></div>
+<div class="field"><label for="s-mon">Months bonded</label><select id="s-mon"><option>1</option><option selected>3</option><option>6</option><option>12</option></select></div>
+<div class="field"><label for="s-rate">Rate assumption</label><select id="s-rate"><option value="35">35.0% APY — headline, includes subsidy</option><option value="27">27.0% APY — structural floor only</option></select></div>
+<div class="out">
+<div class="orow"><span>Principal, USD</span><span id="s-usd">—</span></div>
+<div class="orow"><span>Yield, month 1</span><span id="s-m1">—</span></div>
+<div class="orow big"><span>Total after term</span><span id="s-tot">—</span></div>
+<div class="orow win"><span>Compounded multiple</span><span id="s-mult">—</span></div>
+<div class="orow dim"><span>Unbonding</span><span>7 days</span></div>
+</div>
+<p class="calcnote">APY compounds monthly at the stated rate. Assumes the selected rate holds flat; it does not in practice. Gas is not included because staking is a signature, not a transaction.</p>
+</div>
+
+<div id="pan-swap" hidden>
+<div class="field"><label for="w-amt">Trade size, USD</label><input id="w-amt" type="number" value="1000" min="0" step="50"><input class="range" id="w-rng" type="range" min="10" max="200000" value="1000" step="50"></div>
+<div class="field"><label for="w-pair">Pair</label><select id="w-pair"><option value="1">SPHERE / USDT</option><option value="2">ETH / USDT</option></select></div>
+<div class="out">
+<div class="orow"><span>Router fee, 0.04%</span><span id="w-fee">—</span></div>
+<div class="orow"><span>Typical AMM, 0.30% + slippage</span><span id="w-amm">—</span></div>
+<div class="orow big"><span>You keep, versus AMM</span><span id="w-save">—</span></div>
+<div class="orow win"><span>Savings as % of trade</span><span
